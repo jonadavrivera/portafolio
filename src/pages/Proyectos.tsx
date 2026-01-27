@@ -8,9 +8,9 @@ import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import EmailModal from '../components/layout/EmailModal';
 import projectsData from '../data/projects.json';
-import { useApp } from '../contexts/AppContext';
+import { useApp } from '../contexts/useApp';
 import { getImageUrl } from '../utils/imageLoader';
-import { useLanguage as useLanguageContext } from '../contexts/LanguageContext';
+import { useLanguage as useLanguageContext } from '../contexts/useLanguage';
 
 export default function Proyectos() {
   const { isFirstLoad } = useApp();
@@ -31,9 +31,8 @@ export default function Proyectos() {
   useEffect(() => {
     // Pequeño delay para asegurar que el header esté renderizado
     const timer = setTimeout(() => {
-      if ((window as any).expandHeader) {
-        (window as any).expandHeader();
-      }
+      const w = window as Window & { expandHeader?: () => void };
+      w.expandHeader?.();
     }, 100); // Reducido porque ya no hay loader
 
     return () => clearTimeout(timer);
@@ -211,7 +210,9 @@ export default function Proyectos() {
                       <line x1="3" y1="10" x2="21" y2="10"></line>
                     </svg>
                     <span>
-                      {project.startDate} – {project.endDate}
+                      {project.startDate !== project.endDate
+                      ? `${project.startDate} – ${project.endDate}`
+                      : project.endDate}
                     </span>
                   </div>
 

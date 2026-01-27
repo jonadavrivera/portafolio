@@ -34,6 +34,7 @@
     "availability": "Disponible para nuevos proyectos",
     "description": "Ing. en Sistemas Computacionales con Maestría en Dirección e Ingeniería en Sitios Web con más de 8 años creando experiencias digitales eficientes.",
     "buttonProjects": "Ver proyectos",
+    "buttonCv": "Descargar CV",
     "social": {
       "linkedin": "LinkedIn",
       "github": "GitHub",
@@ -99,6 +100,8 @@
         "tagline": "Gracias por explorar",
         "title": "¿Trabajamos juntos?",
         "description": "Si te gustó lo que viste, estaré encantado de conversar sobre cómo podemos crear algo increíble juntos.",
+        "whatsappButton": "Platiquemos",
+        "whatsappMessage": "Hola, me gustaría platicar contigo sobre un proyecto",
         "button": "Ver todos los proyectos"
       }
     },
@@ -187,6 +190,8 @@
     "copy": "Copiar correo",
     "copied": "✓ Copiado al portapapeles",
     "send": "Enviar correo",
+    "whatsapp": "Contactar por WhatsApp",
+    "whatsappMessage": "Hola, me gustaría contactarte",
     "close": "Cerrar modal"
   },
   "notFound": {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, RenderOptions } from '@testing-library/react';
+import { render, type RenderOptions } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import { LanguageProvider } from '../src/contexts/LanguageContext';
 import { AppProvider } from '../src/contexts/AppContext';
@@ -24,7 +24,7 @@ export const renderWithProviders = (
   return render(ui, { wrapper: Wrapper, ...options });
 };
 
-// Re-exportar todo de @testing-library/react
-export * from '@testing-library/react';
+// Re-exportar utilidades necesarias de @testing-library/react
+export { screen, waitFor, within, fireEvent, act } from '@testing-library/react';
 
 

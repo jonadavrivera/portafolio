@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useEmailModal } from '../../hooks/useEmailModal';
-import { useLanguage as useLanguageContext } from '../../contexts/LanguageContext';
+import { useLanguage as useLanguageContext } from '../../contexts/useLanguage';
 import { scrollToSection } from '../../hooks/useSmoothScroll';
 
 interface MobileMenuProps {

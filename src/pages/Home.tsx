@@ -13,7 +13,7 @@ import ConclusionSection from '../components/sections/ConclusionSection';
 import EmailModal from '../components/layout/EmailModal';
 import Footer from '../components/layout/Footer';
 import { useSmoothScroll } from '../hooks/useSmoothScroll';
-import { useApp } from '../contexts/AppContext';
+import { useApp } from '../contexts/useApp';
 
 function Home() {
   const { isFirstLoad, setFirstLoadComplete } = useApp();
@@ -30,12 +30,6 @@ function Home() {
     setFirstLoadComplete(); // Marcar que la app ya se cargó
   };
 
-  // Si no es la primera carga, asegurar que loaderComplete sea true
-  useEffect(() => {
-    if (!isFirstLoad) {
-      setLoaderComplete(true);
-    }
-  }, [isFirstLoad]);
 
   // Manejar scroll después de que el loader termine si hay hash
   useEffect(() => {

@@ -34,7 +34,11 @@ export function useMobileMenu() {
 
     const handleClick = () => {
       const expanded = btn.getAttribute('aria-expanded') === 'true';
-      expanded ? closeMenu() : openMenu();
+      if (expanded) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
     };
 
     btn.addEventListener('click', handleClick);

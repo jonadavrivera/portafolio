@@ -32,18 +32,19 @@ export default function PageTransition({ children }: PageTransitionProps) {
         ease: 'power2.out',
       });
       prevLocationRef.current = location.pathname;
-      setDisplayChildren(children);
+      // initial children already set via useState; avoid synchronous setState in effect
       return;
     }
 
     // Si es la misma ruta, no hacer transición
     if (prevLocationRef.current === location.pathname) {
-      setDisplayChildren(children);
+      // Defer state update to avoid synchronous setState inside effect
+      setTimeout(() => setDisplayChildren(children), 0);
       return;
     }
 
-    // Iniciar transición
-    setIsTransitioning(true);
+    // Iniciar transición (defer to avoid synchronous setState inside effect)
+    setTimeout(() => setIsTransitioning(true), 0);
     
     // Ocultar contenido actual
     gsap.set(content, { opacity: 0 });

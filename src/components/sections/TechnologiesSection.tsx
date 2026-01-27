@@ -1,5 +1,5 @@
 import { useTechnologiesAnimation } from '../../hooks/useTechnologiesAnimation';
-import { useLanguage as useLanguageContext } from '../../contexts/LanguageContext';
+import { useLanguage as useLanguageContext } from '../../contexts/useLanguage';
 // Front-End Icons
 import HTML5Icon from '../../assets/images/iconos/HTML5.svg';
 import CSS3Icon from '../../assets/images/iconos/CSS3.svg';

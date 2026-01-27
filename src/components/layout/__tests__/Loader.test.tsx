@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { renderWithProviders, screen, waitFor } from '../../../../test/test-utils';
+import { renderWithProviders, screen } from '../../../../test/test-utils';
 import Loader from '../Loader';
 
 // Mock del hook useLoader

@@ -5,7 +5,7 @@ import { useHeaderShrink } from '../../hooks/useHeaderShrink';
 import { useMobileMenu } from '../../hooks/useMobileMenu';
 import { useTheme } from '../../hooks/useTheme';
 import { useLanguage } from '../../hooks/useLanguage';
-import { useLanguage as useLanguageContext } from '../../contexts/LanguageContext';
+import { useLanguage as useLanguageContext } from '../../contexts/useLanguage';
 import { scrollToSection } from '../../hooks/useSmoothScroll';
 import MobileMenu from './MobileMenu';
 import logoLight from '../../assets/images/logobn.svg';
@@ -33,9 +33,10 @@ export default function Header({ loaderComplete }: HeaderProps) {
 
   // Exponer expandHeader para que HeroSection lo pueda usar
   React.useEffect(() => {
-    (window as any).expandHeader = expandHeader;
+    const w = window as Window & { expandHeader?: () => void };
+    w.expandHeader = expandHeader;
     return () => {
-      delete (window as any).expandHeader;
+      delete w.expandHeader;
     };
   }, [expandHeader]);
 

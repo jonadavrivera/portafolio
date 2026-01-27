@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { useLanguage as useLanguageContext } from '../contexts/LanguageContext';
+import { useLanguage as useLanguageContext } from '../contexts/useLanguage';
 
 interface UseHeroAnimationProps {
   onHeaderExpand: () => void;

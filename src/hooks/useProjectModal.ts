@@ -6,6 +6,11 @@ export interface ProjectImage {
   description?: string | { es: string; en: string };
 }
 
+export interface ProjectLink {
+  url: string;
+  name: string | { es: string; en: string };
+}
+
 export interface Project {
   id: string;
   title: string | { es: string; en: string };
@@ -19,6 +24,7 @@ export interface Project {
   images: ProjectImage[];
   header?: string | { es: string; en: string };
   optionalDescription?: string | { es: string; en: string };
+  links?: ProjectLink[];
 }
 
 // Helper function to get text based on language

@@ -1,5 +1,5 @@
 import { useExperienceAnimation } from '../../hooks/useSectionAnimations';
-import { useLanguage as useLanguageContext } from '../../contexts/LanguageContext';
+import { useLanguage as useLanguageContext } from '../../contexts/useLanguage';
 
 export default function ExperienceSection() {
   const {

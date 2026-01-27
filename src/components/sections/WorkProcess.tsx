@@ -1,5 +1,5 @@
 import { useWorkProcessAnimation } from '../../hooks/useWorkProcessAnimation';
-import { useLanguage as useLanguageContext } from '../../contexts/LanguageContext';
+import { useLanguage as useLanguageContext } from '../../contexts/useLanguage';
 
 export default function WorkProcess() {
   const {

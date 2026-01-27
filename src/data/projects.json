@@ -10,195 +10,401 @@
         "es": "Aplicación Móvil",
         "en": "Mobile App"
       },
-      "previewImage": "/assets/images/proyectos/amistienda.webp",
+      "previewImage": "/assets/images/proyectos/34convencion1.webp",
       "shortDescription": {
-        "es": "Aplicación móvil para android y ios para informar sobre los ponentes, programa y actividades de la convención.",
-        "en": "Mobile application for Android and iOS to inform about speakers, program and convention activities."
+        "es": "Aplicación móvil multiplataforma para la gestión de eventos, ponencias y contenido institucional de la Convención de Aseguradores AMIS.",
+        "en": "Cross-platform mobile application for event management, speakers and institutional content of the AMIS Insurers Convention."
       },
-      "technologies": ["Flutter", "Laravel", "Firebase", "API REST"],
+      "technologies": [
+        "Flutter",
+        "Laravel",
+        "Firebase",
+        "MySQL",
+        "API REST",
+        "SQLite"
+      ],
       "fullDescription": {
-        "es": "Aplicación móvil desarrollada para Android e iOS que permite a los asistentes de la Convención de Aseguradores AMIS acceder a información detallada sobre ponentes, programa de actividades, horarios y networking. La aplicación cuenta con notificaciones push en tiempo real y sincronización offline.",
-        "en": "Mobile application developed for Android and iOS that allows AMIS Insurers Convention attendees to access detailed information about speakers, activity program, schedules and networking. The application features real-time push notifications and offline synchronization."
+        "es": "Aplicación móvil multiplataforma desarrollada para Android e iOS para la <b>Asociación Mexicana de Instituciones de Seguros (AMIS)</b>, orientada a la gestión de eventos, difusión de contenido institucional y experiencia interactiva de los asistentes durante las convenciones anuales.<br><br>La app integra <b>dos módulos principales</b>:<br>• La sección institucional AMIS, con noticias, videos y directorio de contactos<br>• El módulo de Convención, que incluye agenda dinámica de eventos, gestión de ponentes, programas de conferencias, galerías multimedia, sistema de votación en tiempo real, transcripciones de sesiones y participación interactiva del público.<br><br><b>Desde el punto de vista técnico</b>, la aplicación está desarrollada con <b>Flutter</b> utilizando Dart 3.5.4 bajo los lineamientos de Material Design, con una arquitectura modular que separa vistas, lógica de negocio, modelos de datos y configuración. La navegación se gestiona de forma declarativa mediante GoRouter, permitiendo flujos de navegación escalables y mantenibles.<br><br>La persistencia local se maneja mediante <b>SQLite (sqflite)</b> para permitir funcionamiento offline, sincronizando los datos cuando el dispositivo recupera conectividad, complementado con SharedPreferences para la gestión de configuraciones del usuario. La optimización de recursos incluye caché de imágenes con Cached Network Image y manejo eficiente de multimedia.<br><br>La capa de servicios está integrada con <b>Firebase</b>, utilizando Firebase Core y Firebase Cloud Messaging para el envío de notificaciones push en tiempo real, así como Flutter Local Notifications para notificaciones locales. La comunicación con el backend se realiza mediante APIs REST consumidas vía HTTP.<br><br>La aplicación integra reproducción de video mediante YouTube Player Flutter, carga de contenido web con WebView Flutter y renderizado de HTML mediante Flutter Widget from HTML. A nivel de UI/UX se utilizan librerías como Carousel Slider, Photo View y Convex Bottom Bar, junto con tipografías personalizadas de Google Fonts y pantallas de arranque con Flutter Native Splash.<br><br><b>Migración a Flutter:</b> Las primeras cuatro versiones del proyecto fueron desarrolladas de forma nativa con Swift para iOS y Kotlin para Android. A partir de la versión 5 se realizó una migración completa a Flutter con el objetivo de optimizar tiempos de desarrollo, mantenimiento y despliegue multiplataforma. El proyecto recibe mantenimiento continuo con ajustes de diseño, mejoras de rendimiento y nuevas funcionalidades en cada actualización.<br><br>El backend es un <b>CMS personalizado</b> desarrollado en PHP con Laravel y base de datos MySQL, encargado de la gestión de contenidos, usuarios, agenda, ponentes y módulos de participación, así como de la generación de las APIs REST consumidas por la aplicación móvil.",
+        "en": "Cross-platform mobile application developed for Android and iOS for the <b>Mexican Association of Insurance Institutions (AMIS)</b>, focused on event management, institutional content distribution, and interactive attendee experience during annual conventions.<br><br>The app integrates <b>two main modules</b>:<br>• The institutional AMIS section with news, videos and contact directory<br>• The Convention module, which includes dynamic event schedules, speaker management, conference programs, multimedia galleries, real-time audience voting, session transcripts and interactive participation.<br><br><b>From a technical perspective</b>, the application is built with <b>Flutter</b> using Dart 3.5.4 under Material Design guidelines, following a modular architecture that separates views, business logic, data models and configuration. Navigation is handled declaratively through GoRouter, enabling scalable and maintainable navigation flows.<br><br>Local data persistence is handled with <b>SQLite (sqflite)</b> to enable offline functionality, synchronizing data once connectivity is restored, complemented by SharedPreferences for user configuration management. Resource optimization includes image caching using Cached Network Image and efficient multimedia handling.<br><br>The services layer is integrated with <b>Firebase</b>, using Firebase Core and Firebase Cloud Messaging for real-time push notifications, as well as Flutter Local Notifications for local notifications. Communication with the backend is performed through REST APIs consumed via HTTP.<br><br>The application integrates video playback through YouTube Player Flutter, embedded web content via WebView Flutter, and HTML rendering using Flutter Widget from HTML. On the UI/UX side, libraries such as Carousel Slider, Photo View and Convex Bottom Bar are used, along with custom Google Fonts and splash screens implemented with Flutter Native Splash.<br><br><b>Flutter Migration:</b> The first four versions of the project were developed natively using Swift for iOS and Kotlin for Android. Starting from version 5, a full migration to Flutter was performed to optimize development time, maintenance and multiplatform deployment. The project receives continuous maintenance with design updates, performance improvements and new features in each release.<br><br>The backend is a <b>custom CMS</b> developed in PHP with Laravel and a MySQL database, responsible for content management, users, agenda, speakers and participation modules, as well as for generating the REST APIs consumed by the mobile application."
       },
-      "startDate": "2023",
-      "endDate": "2024",
+      "startDate": "2019",
+      "endDate": "2025",
       "images": [
         {
-          "url": "/assets/images/proyectos/amis34.webp",
+          "url": "/assets/images/proyectos/34convencion1.webp",
           "title": {
-            "es": "Pantalla principal",
-            "en": "Main screen"
+            "es": "34ª Convención - Pantalla principal",
+            "en": "34th Convention - Main screen"
           },
           "description": {
-            "es": "Vista principal de la aplicación con el programa del día",
-            "en": "Main view of the application with the day's program"
+            "es": "Vista del carrusel de la tienda sobre la 34ª Convención de Aseguradores AMIS.",
+            "en": "Carousel view of the store on the 34th AMIS Insurers Convention."
           }
         },
         {
-          "url": "/assets/images/proyectos/amis34.webp",
+          "url": "/assets/images/proyectos/34convencion2.webp",
           "title": {
-            "es": "Detalle de ponente",
-            "en": "Speaker detail"
+            "es": "34ª Convención - Detalle de contenidos",
+            "en": "34th Convention - Content detail"
           },
           "description": {
-            "es": "Información detallada de cada ponente",
-            "en": "Detailed information for each speaker"
+            "es": "Visualización de la promoción de la app de la 34ª Convención de Aseguradores AMIS.",
+            "en": "Display of the app promotion for the 34th AMIS Insurers Convention."
           }
         },
         {
-          "url": "/assets/images/proyectos/amis34.webp",
+          "url": "/assets/images/proyectos/33convencion.webp",
           "title": {
-            "es": "Detalle de ponente",
-            "en": "Speaker detail"
+            "es": "33ª Convención",
+            "en": "33rd Convention"
           },
           "description": {
-            "es": "Información detallada de cada ponente",
-            "en": "Detailed information for each speaker"
+            "es": "Interfaz correspondiente a la 33ª Convención de Aseguradores AMIS.",
+            "en": "Interface corresponding to the 33rd AMIS Insurers Convention."
+          }
+        },
+        {
+          "url": "/assets/images/proyectos/32convencion.webp",
+          "title": {
+            "es": "32ª Convención",
+            "en": "32nd Convention"
+          },
+          "description": {
+            "es": "Diseño adaptado para la 32ª Convención de Aseguradores AMIS.",
+            "en": "Design adapted for the 32nd AMIS Insurers Convention."
+          }
+        },
+        {
+          "url": "/assets/images/proyectos/31convencion.webp",
+          "title": {
+            "es": "31ª Convención",
+            "en": "31st Convention"
+          },
+          "description": {
+            "es": "Interfaz mobile utilizada en la 31ª Convención de Aseguradores AMIS.",
+            "en": "Mobile interface used in the 31st AMIS Insurers Convention."
+          }
+        },
+        {
+          "url": "/assets/images/proyectos/30convencion.webp",
+          "title": {
+            "es": "30ª Convención",
+            "en": "30th Convention"
+          },
+          "description": {
+            "es": "Versión de la aplicación preparada para la 30ª Convención de Aseguradores AMIS.",
+            "en": "App version prepared for the 30th AMIS Insurers Convention."
+          }
+        },
+        {
+          "url": "/assets/images/proyectos/29convencion.webp",
+          "title": {
+            "es": "29ª Convención",
+            "en": "29th Convention"
+          },
+          "description": {
+            "es": "Primera versión realizada con programación nativa para iOS y Android utilizada durante la 29ª Convención.",
+            "en": "First native programming version for iOS and Android used during the 29th AMIS Insurers Convention."
           }
         }
       ],
       "header": {
-        "es": "Plataforma móvil para eventos",
-        "en": "Mobile platform for events"
+        "es": "Plataforma móvil para eventos institucionales",
+        "en": "Mobile platform for institutional events"
       },
       "optionalDescription": {
-        "es": "Desarrollada con Flutter para garantizar una experiencia nativa en ambas plataformas móviles.",
-        "en": "Developed with Flutter to ensure a native experience on both mobile platforms."
-      }
+        "es": "Plataforma móvil para eventos institucionales desarrollada con un backend en Laravel y MySQL, integrada mediante APIs REST para la gestión centralizada de contenidos, agenda, ponentes y participación interactiva en tiempo real.",
+        "en": "Mobile platform for institutional events backed by a Laravel and MySQL backend, integrated through REST APIs for centralized content management, agenda, speakers and real-time interactive participation."
+      },
+      "links": [
+        {
+          "url": "https://play.google.com/store/apps/details?id=com.amis_app.amis&hl=en",
+          "name": {
+            "es": "Google Play",
+            "en": "Google Play"
+          }
+        },
+        {
+          "url": "https://apps.apple.com/mx/app/amis/id1099930336",
+          "name": {
+            "es": "App Store",
+            "en": "App Store"
+          }
+        }
+      ]
     },
     {
-      "id": "launi",
+      "id": "la-uni",
       "title": {
-        "es": "La Uni",
-        "en": "La Uni"
+        "es": "La Uni - Plataforma Académica Institucional",
+        "en": "La Uni - Institutional Academic Platform"
       },
       "category": {
-        "es": "Sitio web",
+        "es": "Sitio Web",
         "en": "Website"
       },
       "previewImage": "/assets/images/proyectos/launihome.webp",
       "shortDescription": {
-        "es": "Actualización de diseño y funcionalidades de la web de la Universidad La Uni.",
-        "en": "Design and functionality update for La Uni University website."
+        "es": "Sitio web institucional para una universidad enfocado en la gestión académica, formularios de inscripción, becas y optimización SEO.",
+        "en": "Institutional website for a university focused on academic management, enrollment forms, scholarships and SEO optimization."
       },
-      "technologies": ["React", "Next.js", "Tailwind CSS", "Node.js"],
+      "technologies": [
+        "Laravel 12",
+        "Livewire 3",
+        "PHP 8.2",
+        "Tailwind CSS",
+        "Alpine.js",
+        "Vite",
+        "Eloquent ORM",
+        "MySQL"
+      ],
       "fullDescription": {
-        "es": "Rediseño completo y modernización de la página web institucional de la Universidad La Uni. Se implementó un nuevo sistema de gestión de contenido, mejoras en la experiencia de usuario y optimización para dispositivos móviles. El proyecto incluyó migración de datos y capacitación del equipo administrativo.",
-        "en": "Complete redesign and modernization of La Uni University's institutional website. A new content management system was implemented, along with user experience improvements and mobile device optimization. The project included data migration and administrative team training."
+        "es": "Plataforma web institucional desarrollada para una universidad con el objetivo de centralizar la información académica, facilitar los procesos de inscripción y solicitud de becas, y fortalecer la presencia digital mediante una arquitectura moderna y optimizada para SEO.<br><br>El sistema incluye la <b>gestión completa de licenciaturas</b>, organizadas por modalidades (presencial y sabatina), con planes de estudio detallados, acuerdos oficiales SEP/RVOE y vistas diferenciadas por carrera.<br><br>La plataforma integra <b>formularios interactivos</b> desarrollados con Livewire para procesos como inscripción, solicitudes de becas y consultas específicas por licenciatura, aplicando validación robusta mediante Request Validation. Se incorporó una galería multimedia para mostrar la vida universitaria, así como sliders dinámicos para banners promocionales.<br><br><b>Desde el punto de vista técnico</b>, el backend está construido con <b>Laravel 11.31</b> sobre PHP 8.2+, utilizando el patrón MVC, Eloquent ORM para la gestión de relaciones (hasMany, belongsTo, hasOne) y Laravel Breeze para autenticación de usuarios. El frontend se desarrolló con Blade, <b>Tailwind CSS 3.1.0</b> para estilos responsivos, <b>Alpine.js 3.4.2</b> para interactividad ligera, y <b>Vite 6.2.1</b> como sistema moderno de build con Hot Module Replacement. La comunicación asíncrona se gestiona mediante Axios.<br><br>El proyecto incluye un <b>sistema avanzado de redirecciones</b> para mantener compatibilidad con rutas legacy tras la migración desde WordPress, garantizando la conservación del posicionamiento SEO. Se implementó optimización SEO por página, estructura semántica correcta y mejoras de rendimiento.<br><br>Como parte del flujo de desarrollo se utilizaron herramientas como <b>PHPUnit 11.0</b> para pruebas, <b>Laravel Pint</b> para estandarización del código y <b>Laravel Pail</b> para monitoreo de logs en tiempo real. El proyecto se mantiene en evolución constante con mejoras de diseño, nuevas secciones y optimización de rendimiento.",
+        "en": "Institutional web platform developed for a university with the goal of centralizing academic information, streamlining enrollment and scholarship application processes, and strengthening digital presence through a modern, SEO-optimized architecture.<br><br>The system includes <b>full management of undergraduate programs</b>, organized by modality (on-site and weekend), with detailed study plans, official SEP/RVOE agreements and differentiated views per degree.<br><br>The platform integrates <b>interactive forms</b> built with Livewire for enrollment, scholarship applications and program-specific inquiries, applying robust validation through Request Validation. A multimedia gallery showcases campus life, along with dynamic sliders for promotional banners.<br><br><b>From a technical perspective</b>, the backend is built with <b>Laravel 11.31</b> on PHP 8.2+, using the MVC pattern, Eloquent ORM for relationship management (hasMany, belongsTo, hasOne) and Laravel Breeze for user authentication. The frontend is developed with Blade, <b>Tailwind CSS 3.1.0</b> for responsive styling, <b>Alpine.js 3.4.2</b> for lightweight interactivity, and <b>Vite 6.2.1</b> as the modern build system with Hot Module Replacement. Asynchronous communication is handled via Axios.<br><br>The project includes an <b>advanced redirection system</b> to maintain compatibility with legacy routes after migrating from WordPress, ensuring SEO rankings are preserved. Per-page SEO optimization, semantic structure and performance improvements were also implemented.<br><br>The development workflow incorporates tools such as <b>PHPUnit 11.0</b> for testing, <b>Laravel Pint</b> for code formatting and <b>Laravel Pail</b> for real-time log monitoring. The project is under continuous evolution with design improvements, new sections and performance optimizations."
       },
-      "startDate": "2022",
-      "endDate": "2023",
+      "startDate": "2024",
+      "endDate": "2025",
       "images": [
         {
-          "url": "./images/launi-preview.jpg",
+          "url": "/assets/images/proyectos/launihome.webp",
           "title": {
-            "es": "Homepage",
-            "en": "Homepage"
+            "es": "Home principal",
+            "en": "Main home"
           },
           "description": {
-            "es": "Nueva página de inicio con diseño moderno",
-            "en": "New homepage with modern design"
+            "es": "Vista principal del sitio web mostrando la identidad institucional y secciones destacadas.",
+            "en": "Main website view showing institutional identity and featured sections."
+          }
+        },
+        {
+          "url": "/assets/images/proyectos/preciosybecas.webp",
+          "title": {
+            "es": "Precios y becas",
+            "en": "Tuition and scholarships"
+          },
+          "description": {
+            "es": "Sección informativa sobre costos, planes de pago y opciones de becas.",
+            "en": "Informational section about costs, payment plans and scholarship options."
+          }
+        },
+        {
+          "url": "/assets/images/proyectos/licenciatura.webp",
+          "title": {
+            "es": "Detalle de licenciatura",
+            "en": "Degree detail"
+          },
+          "description": {
+            "es": "Vista individual por carrera con cambio dinámico de colores según la licenciatura.",
+            "en": "Individual degree view with dynamic color changes based on the program."
+          }
+        },
+        {
+          "url": "/assets/images/proyectos/listadolicenciaturas.webp",
+          "title": {
+            "es": "Listado de licenciaturas",
+            "en": "Degree listing"
+          },
+          "description": {
+            "es": "Vista general con el catálogo completo de licenciaturas disponibles.",
+            "en": "General view displaying the complete catalog of available degrees."
           }
         }
       ],
       "header": {
-        "es": "Transformación digital universitaria",
-        "en": "University digital transformation"
+        "es": "Plataforma académica institucional",
+        "en": "Institutional academic platform"
       },
       "optionalDescription": {
-        "es": "Proyecto integral que incluyó diseño, desarrollo y migración de contenido.",
-        "en": "Comprehensive project that included design, development and content migration."
-      }
+        "es": "Sitio web académico desarrollado con Laravel y Livewire que concentra la oferta educativa, procesos de inscripción y estrategias de posicionamiento SEO.",
+        "en": "Academic website built with Laravel and Livewire that centralizes educational programs, enrollment processes and SEO strategies."
+      },
+      "links": [
+        {
+          "url": "https://launi.mx/",
+          "name": {
+            "es": "Visitar sitio web",
+            "en": "Visit website"
+          }
+        }
+      ]
     },
     {
-      "id": "laloma",
+      "id": "la-loma",
       "title": {
-        "es": "La Loma",
-        "en": "La Loma"
+        "es": "La Loma - Registro de Concurso Promocional",
+        "en": "La Loma - Promotional Contest Registration"
       },
       "category": {
-        "es": "CMS",
-        "en": "CMS"
+        "es": "Aplicación Web",
+        "en": "Web Application"
       },
       "previewImage": "/assets/images/proyectos/lalomahomep1.webp",
       "shortDescription": {
-        "es": "Sistema con aprobación de registros y exportación de información a Excel.",
-        "en": "System with record approval and Excel information export."
+        "es": "Sistema web para el registro de participantes en un concurso promocional, con validación de datos, carga de comprobantes y panel administrativo.",
+        "en": "Web system for registering participants in a promotional contest, including data validation, receipt upload and an admin panel."
       },
-      "technologies": ["Laravel", "PHP", "MySQL", "Excel"],
+      "technologies": [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS v4",
+        "React Router DOM",
+        "Axios",
+        "PHP 8.2",
+        "Slim Framework 4",
+        "MySQL 8",
+        "Eloquent ORM",
+        "Firebase JWT",
+        "PhpSpreadsheet",
+        "Respect Validation",
+        "Nginx/Apache"
+      ],
       "fullDescription": {
-        "es": "Sistema de gestión de contenido desarrollado con Laravel que permite la administración de registros con flujo de aprobación. Incluye funcionalidad de exportación de datos a Excel con formatos personalizados y reportes automatizados. El sistema cuenta con roles de usuario y permisos granulares.",
-        "en": "Content management system developed with Laravel that allows record administration with approval workflow. Includes Excel data export functionality with custom formats and automated reports. The system features user roles and granular permissions."
+        "es": "Sistema web desarrollado para gestionar el registro de participantes en un concurso promocional, permitiendo capturar datos de compra, validar información, subir comprobantes y administrar registros desde un panel protegido.<br><br>La aplicación está dividida en <b>dos capas independientes</b>:<br>• Un frontend en <b>React y TypeScript</b><br>• Un backend en <b>PHP con Slim Framework 4</b><br><br><b>En el frontend</b> se implementó una SPA construida con <b>React 19</b>, Vite y React Router DOM, utilizando <b>Tailwind CSS v4</b> para el diseño responsivo. El formulario de registro integra validaciones en tiempo real, manejo de errores y estados de carga, subida de imágenes con vista previa y restricciones de tamaño, además de un selector de fecha personalizado acotado a un rango específico de la promoción. Axios se utiliza para la comunicación con la API y se cuidan los estados de éxito, error y deshabilitado durante el envío.<br><br><b>El backend</b> está desarrollado en <b>PHP 8.2+</b> con Slim Framework 4, siguiendo una arquitectura con controladores, middleware y servicios reutilizables. La API REST expone endpoints protegidos para el registro de participantes y la administración de datos. La autenticación del panel administrativo se realiza mediante <b>JWT utilizando Firebase JWT</b>, y se configura un sistema de rate limiting por IP para prevenir spam y abusos. La validación de datos se implementa con <b>Respect Validation</b>, incluyendo reglas personalizadas para campos como tickets, montos y fechas.<br><br>La persistencia de datos se maneja con <b>MySQL 8.0+</b> y Eloquent ORM, definiendo modelos y relaciones para participantes, compras y archivos asociados. La subida de comprobantes (imágenes) se almacena en el servidor, guardando rutas accesibles desde el panel. Para el área administrativa se desarrolló un panel donde es posible listar, filtrar y revisar registros, así como exportarlos a Excel mediante <b>PhpSpreadsheet</b>, incluyendo las URLs de las imágenes de comprobantes.<br><br><b>A nivel de infraestructura</b> se emplean Nginx o Apache según el entorno, CORS configurado para el dominio del frontend, gestión de variables de entorno con dotenv y un sistema de rate limiting personalizado para proteger la API. El resultado es una solución funcional, escalable y segura para campañas promocionales con necesidad de registro masivo y revisión administrativa.",
+        "en": "Web system developed to manage participant registration for a promotional contest, allowing users to submit purchase data, validate information, upload receipts and manage records from a protected admin panel.<br><br>The application is split into <b>two independent layers</b>:<br>• A <b>React and TypeScript</b> frontend<br>• A <b>PHP backend</b> based on Slim Framework 4<br><br><b>On the frontend</b>, a SPA was built using <b>React 19</b>, Vite and React Router DOM, with <b>Tailwind CSS v4</b> providing responsive design. The registration form includes real-time validations, error handling and loading states, image upload with preview and size constraints, as well as a custom date picker restricted to the campaign's active range. Axios is used for API communication, with careful handling of success, error and disabled states during submission.<br><br><b>The backend</b> is developed in <b>PHP 8.2+</b> using Slim Framework 4, following an architecture based on controllers, middleware and reusable services. The REST API exposes protected endpoints for participant registration and data administration. Admin panel authentication is implemented with <b>JWT using Firebase JWT</b>, and an IP-based rate limiting system is configured to prevent spam and abuse. Data validation is handled by <b>Respect Validation</b>, including custom rules for fields such as ticket numbers, amounts and dates.<br><br>Data persistence is managed by <b>MySQL 8.0+</b> and Eloquent ORM, defining models and relationships for participants, purchases and associated files. Receipt uploads (images) are stored on the server, saving accessible paths for the admin panel. An administrative panel was developed to list, filter and review records, as well as export them to Excel using <b>PhpSpreadsheet</b>, including URLs of the uploaded receipt images.<br><br><b>At the infrastructure level</b>, Nginx or Apache is used depending on the environment, CORS is configured for the frontend domain, environment variables are managed with dotenv, and a custom rate limiting system protects the API. The result is a functional, scalable and secure solution for promotional campaigns that require massive registration and administrative review."
       },
-      "startDate": "2021",
-      "endDate": "2022",
+      "startDate": "2024",
+      "endDate": "2024",
       "images": [
         {
-          "url": "/assets/images/proyectos/lalomahomep1.webp",
+          "url": "/assets/images/proyectos/lalomasitio.webp",
           "title": {
-            "es": "Dashboard",
-            "en": "Dashboard"
+            "es": "Vista principal del sitio",
+            "en": "Main site view"
           },
           "description": {
-            "es": "Panel de administración principal",
-            "en": "Main administration panel"
+            "es": "Página principal del sistema de registro mostrando el formulario y la información del concurso.",
+            "en": "Main registration page showing the form and contest information."
+          }
+        },
+        {
+          "url": "/assets/images/proyectos/lalomagracias.webp",
+          "title": {
+            "es": "Pantalla de agradecimiento",
+            "en": "Thank you screen"
+          },
+          "description": {
+            "es": "Sección de agradecimiento mostrada después de enviar correctamente el formulario.",
+            "en": "Thank you section displayed after a successful form submission."
+          }
+        },
+        {
+          "url": "/assets/images/proyectos/lalomafin.webp",
+          "title": {
+            "es": "Fin del periodo de registro",
+            "en": "End of registration period"
+          },
+          "description": {
+            "es": "Mensaje informativo cuando el periodo de registro ha finalizado.",
+            "en": "Informational message shown when the registration period has ended."
           }
         }
       ],
       "header": {
-        "es": "Sistema de gestión empresarial",
-        "en": "Business management system"
+        "es": "Sistema de registro para concursos promocionales",
+        "en": "Registration system for promotional contests"
       },
       "optionalDescription": {
-        "es": "Solución completa para gestión de registros y reportes.",
-        "en": "Complete solution for record and report management."
-      }
+        "es": "Aplicación web con frontend en React y backend en Slim/PHP enfocada en el registro seguro de participantes, validación de datos y administración de registros para campañas promocionales.",
+        "en": "Web application with a React frontend and Slim/PHP backend focused on secure participant registration, data validation and record management for promotional campaigns."
+      },
+      "links": [
+        {
+          "url": "https://laloma85.com.mx/",
+          "name": {
+            "es": "Visitar sitio web",
+            "en": "Visit website"
+          }
+        }
+      ]
     }
   ],
   "all": [
     {
-      "id": "proyecto-8",
+      "id": "residuoscop",
       "title": {
-        "es": "Portal de Noticias",
-        "en": "News Portal"
+        "es": "ResiduosCOP - Plataforma Ambiental COP y RAE",
+        "en": "ResiduosCOP - COP & E-Waste Environmental Platform"
       },
       "category": {
-        "es": "Sitio web",
-        "en": "Website"
+        "es": "Plataforma Web",
+        "en": "Web Platform"
       },
-      "previewImage": "./images/launi-preview.jpg",
+      "previewImage": "/assets/images/proyectos/residuospreview.webp",
       "shortDescription": {
-        "es": "Portal de noticias con sistema de categorías, búsqueda avanzada y suscripciones premium.",
-        "en": "News portal with category system, advanced search and premium subscriptions."
+        "es": "Plataforma web para la gestión y difusión de información sobre residuos COP y RAE en México, con panel administrativo, noticias, documentos y directorios.",
+        "en": "Web platform for managing and sharing information about COP and e-waste in Mexico, with an admin panel, news, documents and directories."
       },
-      "technologies": ["Next.js", "TypeScript", "Sanity CMS", "Stripe"],
+      "technologies": [
+        "Laravel",
+        "PHP 7.2",
+        "MySQL",
+        "Bootstrap 4",
+        "jQuery",
+        "Sass",
+        "Laravel Mix",
+        "Webpack",
+        "Axios",
+        "Guzzle HTTP"
+      ],
       "fullDescription": {
-        "es": "Portal de noticias desarrollado con Next.js y Sanity CMS que ofrece contenido categorizado, búsqueda avanzada, sistema de suscripciones premium y área de miembros. Incluye optimización SEO y carga rápida de contenido.",
-        "en": "News portal developed with Next.js and Sanity CMS that offers categorized content, advanced search, premium subscription system and member area. Includes SEO optimization and fast content loading."
+        "es": "<b>ResiduosCOP</b> es una plataforma web desarrollada con Laravel para la gestión y difusión de información relacionada con el manejo ambientalmente adecuado de <b>Contaminantes Orgánicos Persistentes (COP)</b> y <b>Residuos de Aparatos Eléctricos y Electrónicos (RAE)</b> en México, apoyando la implementación de la Convención de Estocolmo y facilitando el acceso público a información técnica, legal y operativa.<br><br>La plataforma cuenta con un <b>sitio público</b> informado y estructurado en secciones sobre marco legal, prevención, inventarios, muestreo, recolección, tratamiento y eliminación de residuos, así como un sistema de noticias, boletines y comunicados. Integra un <b>sistema de búsqueda avanzada</b> para la consulta eficiente de documentos técnicos y contenido especializado, además de un directorio de empresas recicladoras certificadas.<br><br>Incluye un <b>panel administrativo</b> desde el cual se gestiona el contenido del sitio, publicaciones, documentos y contactos del newsletter. La gestión documental permite la carga, categorización y generación de archivos PDF para descarga pública. También se incorporó un sistema de suscripción a newsletter para la difusión de información a usuarios registrados.<br><br><b>Desde el punto de vista técnico</b>, el sistema está construido bajo una arquitectura MVC utilizando <b>Laravel</b> sobre PHP 7.2+, con <b>MySQL</b> como motor de base de datos. La interfaz del usuario se desarrolló con <b>Bootstrap 4</b>, Sass y jQuery para brindar una experiencia responsiva y compatible con múltiples dispositivos. La comunicación con servicios externos se realiza mediante <b>Guzzle HTTP</b> y peticiones asíncronas con Axios.<br><br>El proceso de compilación de assets se gestionó con <b>Laravel Mix</b> y Webpack, optimizando recursos estáticos para producción. El proyecto incorpora autenticación de usuarios, gestión de roles y permisos para el panel administrativo, así como una arquitectura orientada a la separación de responsabilidades, asegurando escalabilidad y mantenibilidad del sistema.",
+        "en": "<b>ResiduosCOP</b> is a web platform developed with Laravel for managing and disseminating information related to the environmentally sound management of <b>Persistent Organic Pollutants (COP)</b> and <b>Electrical and Electronic Equipment Waste (RAE)</b> in Mexico, supporting the implementation of the Stockholm Convention and facilitating public access to technical, legal and operational information.<br><br>The platform features a <b>public website</b> organized into sections covering legal frameworks, prevention, inventories, sampling, collection, treatment and disposal of waste, as well as a news, bulletins and press release system. It integrates an <b>advanced search engine</b> for efficient consultation of technical documents and specialized content, along with a directory of certified recycling companies.<br><br>It includes an <b>administrative panel</b> from which site content, publications, documents and newsletter contacts are managed. The document management system allows file upload, categorization and PDF generation for public download. A newsletter subscription system is also integrated to distribute information to registered users.<br><br><b>From a technical standpoint</b>, the system is built using an MVC architecture with <b>Laravel</b> on PHP 7.2+, with <b>MySQL</b> as the database engine. The user interface was developed using <b>Bootstrap 4</b>, Sass and jQuery to deliver a responsive experience across multiple devices. Communication with external services is handled using <b>Guzzle HTTP</b> and asynchronous requests via Axios.<br><br>The asset compilation process is managed through <b>Laravel Mix</b> and Webpack, optimizing static resources for production. The project includes user authentication, role and permission management for the admin panel, and a responsibility-separated architecture that ensures system scalability and maintainability."
       },
-      "startDate": "2023",
-      "endDate": "2024",
+      "startDate": "2020",
+      "endDate": "2022",
       "images": [
         {
-          "url": "./images/launi-preview.jpg",
+          "url": "/assets/images/proyectos/residuoscopfull.webp",
           "title": {
-            "es": "Página de artículo",
-            "en": "Article page"
+            "es": "Vista principal del sitio",
+            "en": "Main website view"
           },
           "description": {
-            "es": "Vista de artículo con diseño responsive",
-            "en": "Article view with responsive design"
+            "es": "Vista completa del home del sitio ResiduosCOP con las secciones informativas principales.",
+            "en": "Full homepage view of the ResiduosCOP website with its main informational sections."
+          }
+        },
+        {
+          "url": "/assets/images/proyectos/residuoscopdocumentos.webp",
+          "title": {
+            "es": "Sección de documentos",
+            "en": "Documents section"
+          },
+          "description": {
+            "es": "Visualización de documentos técnicos organizados por categorías con descarga en PDF.",
+            "en": "Display of technical documents organized by categories with PDF downloads."
+          }
+        },
+        {
+          "url": "/assets/images/proyectos/residuoscopnoticias.webp",
+          "title": {
+            "es": "Sección de noticias",
+            "en": "News section"
+          },
+          "description": {
+            "es": "Sistema de noticias y comunicados con contenido actualizado.",
+            "en": "News and press release system with updated content."
           }
         }
       ],
       "header": {
-        "es": "Medios digitales",
-        "en": "Digital media"
+        "es": "Plataforma informativa ambiental COP y RAE",
+        "en": "Environmental information platform for COP & E-Waste"
       },
       "optionalDescription": {
-        "es": "Plataforma moderna para contenido periodístico.",
-        "en": "Modern platform for journalistic content."
-      }
+        "es": "Plataforma web desarrollada con Laravel para la gestión de contenidos ambientales, documentos técnicos, directorios y difusión de información sobre residuos COP y RAE a nivel nacional.",
+        "en": "Web platform built with Laravel for managing environmental content, technical documents, directories and information dissemination about COP and e-waste nationwide."
+      },
+      "links": [
+        {
+          "url": "https://residuoscop.org/",
+          "name": {
+            "es": "Visitar sitio web",
+            "en": "Visit website"
+          }
+        }
+      ]
     }
   ]
 }

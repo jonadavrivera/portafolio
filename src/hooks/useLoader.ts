@@ -58,8 +58,8 @@ export function useLoader({ onComplete }: UseLoaderProps) {
     const waitImages = waitForCriticalImages();
 
     // Datos iniciales opcionales
-    const waitForData =
-      (window as any).__INITIAL_DATA_PROMISE__ || Promise.resolve();
+    const w = window as Window & { __INITIAL_DATA_PROMISE__?: Promise<unknown> };
+    const waitForData = w.__INITIAL_DATA_PROMISE__ ?? Promise.resolve();
 
     // Combinar todo + timeout
     const allReady = Promise.allSettled([

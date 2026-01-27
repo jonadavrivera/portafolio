@@ -1,21 +1,11 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import type { ReactNode, ReactElement } from 'react';
 import esTranslations from '../i18n/es.json';
 import enTranslations from '../i18n/en.json';
-
-export type Language = 'es' | 'en';
+import { LanguageContext } from './languageContextCore';
+import type { Language } from './LanguageContextTypes';
 
 type Translations = typeof esTranslations;
-
-interface LanguageContextType {
-  language: Language;
-  setLanguage: (lang: Language) => void;
-  toggleLanguage: () => void;
-  t: (key: string) => string;
-  tHtml: (key: string) => ReactElement | string;
-}
-
-const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 const translations: Record<Language, Translations> = {
   es: esTranslations,
@@ -43,19 +33,18 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   // Función para obtener traducciones usando notación de punto (ej: "hero.greeting")
   const t = (key: string): string => {
     const keys = key.split('.');
-    let value: any = translations[language];
+    let value: unknown = translations[language];
 
     for (const k of keys) {
-      if (value && typeof value === 'object' && k in value) {
-        value = value[k];
+      if (value && typeof value === 'object' && k in (value as Record<string, unknown>)) {
+        value = (value as Record<string, unknown>)[k];
       } else {
-        // Si no encuentra la clave, devolver la clave original
         console.warn(`Translation key not found: ${key}`);
         return key;
       }
     }
 
-    return typeof value === 'string' ? value : key;
+    return typeof value === 'string' ? (value as string) : key;
   };
 
   // Función para obtener traducciones con soporte para HTML/React components
@@ -124,11 +113,5 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function useLanguage() {
-  const context = useContext(LanguageContext);
-  if (context === undefined) {
-    throw new Error('useLanguage must be used within a LanguageProvider');
-  }
-  return context;
-}
+// `useLanguage` hook moved to `src/contexts/useLanguage.ts` to keep this file exporting only components/providers.
 

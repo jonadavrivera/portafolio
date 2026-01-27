@@ -1,12 +1,6 @@
-import { createContext, useContext, useState } from 'react';
+import { useState } from 'react';
 import type { ReactNode } from 'react';
-
-interface AppContextType {
-  isFirstLoad: boolean;
-  setFirstLoadComplete: () => void;
-}
-
-const AppContext = createContext<AppContextType | undefined>(undefined);
+import { AppContext } from './appContextCore';
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [isFirstLoad, setIsFirstLoad] = useState(() => {
@@ -26,11 +20,5 @@ export function AppProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function useApp() {
-  const context = useContext(AppContext);
-  if (context === undefined) {
-    throw new Error('useApp must be used within an AppProvider');
-  }
-  return context;
-}
+// Note: hook `useApp` moved to `src/contexts/useApp.ts` to keep this file exporting only components/providers.
 

@@ -29,7 +29,7 @@ export function useEmailModal() {
       setTimeout(() => {
         setCopyFeedback(false);
       }, 2000);
-    } catch (err) {
+    } catch {
       // Fallback para navegadores antiguos
       const textArea = document.createElement('textarea');
       textArea.value = email;

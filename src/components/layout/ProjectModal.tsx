@@ -1,9 +1,33 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useCallback } from 'react';
 import gsap from 'gsap';
 import type { Project } from '../../hooks/useProjectModal';
 import { getProjectText } from '../../hooks/useProjectModal';
 import { getImageUrl } from '../../utils/imageLoader';
-import { useLanguage as useLanguageContext } from '../../contexts/LanguageContext';
+import { useLanguage as useLanguageContext } from '../../contexts/useLanguage';
+
+// Función helper para procesar HTML en las descripciones
+function processDescriptionHTML(text: string): string {
+  if (!text) return '';
+  
+  // Convertir saltos de línea \n a <br>
+  let processed = text.replace(/\n/g, '<br>');
+  
+  // Permitir solo etiquetas seguras: <b>, <strong>, <br>, <i>, <em>
+  // Sanitizar: remover cualquier otra etiqueta HTML no permitida
+  const allowedTags = ['b', 'strong', 'br', 'i', 'em'];
+  const tagRegex = /<\/?([a-z][a-z0-9]*)\b[^>]*>/gi;
+  
+  processed = processed.replace(tagRegex, (match, tagName) => {
+    const lowerTag = tagName.toLowerCase();
+    if (allowedTags.includes(lowerTag)) {
+      return match;
+    }
+    // Si no está permitida, escapar la etiqueta
+    return match.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  });
+  
+  return processed;
+}
 
 interface ProjectModalProps {
   isOpen: boolean;
@@ -44,6 +68,66 @@ export default function ProjectModal({
   };
 
   // Navegación con teclado
+  const handleCloseCb = useCallback(() => {
+    const overlay = overlayRef.current;
+    const modal = modalRef.current;
+    const leftContent = leftContentRef.current;
+    const rightContent = rightContentRef.current;
+    const closeButton = closeButtonRef.current;
+
+    if (!overlay || !modal || !leftContent || !rightContent) {
+      onClose();
+      return;
+    }
+
+    const exitTl = gsap.timeline({
+      onComplete: () => {
+        onClose();
+      },
+    });
+
+    const isMobile = window.innerWidth < 768;
+    exitTl
+      .to([leftContent, rightContent], {
+        opacity: 0,
+        x: isMobile ? 0 : (index: number) => (index === 0 ? -20 : 20),
+        y: isMobile ? 20 : 0,
+        duration: 0.3,
+        ease: 'power2.in',
+      })
+      .to(
+        closeButton,
+        {
+          opacity: 0,
+          scale: 0.8,
+          duration: 0.2,
+          ease: 'power2.in',
+        },
+        '-=0.2'
+      )
+      .to(
+        modal,
+        {
+          opacity: 0,
+          scale: 0.9,
+          y: 20,
+          filter: 'blur(5px)',
+          duration: 0.3,
+          ease: 'power2.in',
+        },
+        '-=0.2'
+      )
+      .to(
+        overlay,
+        {
+          opacity: 0,
+          duration: 0.3,
+          ease: 'power2.in',
+        },
+        '-=0.2'
+      );
+  }, [onClose]);
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -55,7 +139,7 @@ export default function ProjectModal({
         scrollToTop();
         onNext();
       } else if (e.key === 'Escape') {
-        handleClose();
+        handleCloseCb();
       }
     };
 
@@ -64,7 +148,7 @@ export default function ProjectModal({
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, canGoNext, canGoPrevious, onNext, onPrevious]);
+  }, [isOpen, canGoNext, canGoPrevious, onNext, onPrevious, handleCloseCb]);
 
   // Función para animar el contenido cuando cambia el proyecto
   const animateContentChangeRef = useRef<(() => void) | null>(null);
@@ -76,112 +160,33 @@ export default function ProjectModal({
 
       if (!leftContent || !rightContent) return;
 
-      // Pequeño delay para asegurar que el DOM se actualizó
       setTimeout(() => {
         const isMobile = window.innerWidth < 768;
-        
-        // Obtener elementos internos para animar
         const leftElements = leftContent.querySelectorAll('h2, h3, p, div > div');
         const rightImages = rightContent.querySelectorAll('.space-y-6 > div, .image-container');
 
-        // Configurar estado inicial para el cambio
         if (isMobile) {
-          // En móvil, animar verticalmente
           gsap.set(leftContent, { opacity: 0, y: 20 });
           gsap.set(rightContent, { opacity: 0, y: 20 });
+          gsap.set(leftElements, { opacity: 0, y: 15 });
+          gsap.set(rightImages, { opacity: 0, y: 20, scale: 0.96 });
+
+          const tl = gsap.timeline();
+          tl.to(leftContent, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' })
+            .to(leftElements, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', stagger: 0.06 }, '-=0.3')
+            .to(rightContent, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, '-=0.3')
+            .to(rightImages, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: 'power2.out', stagger: 0.08 }, '-=0.3');
         } else {
-          // En desktop, animar horizontalmente
           gsap.set(leftContent, { opacity: 0, x: -20 });
           gsap.set(rightContent, { opacity: 0, x: 20 });
-        }
-        gsap.set(leftElements, { opacity: 0, y: 15 });
-        gsap.set(rightImages, { opacity: 0, y: 20, scale: 0.96 });
+          gsap.set(leftElements, { opacity: 0, y: 15 });
+          gsap.set(rightImages, { opacity: 0, y: 20, scale: 0.96 });
 
-        // Animación de cambio de contenido
-        const tl = gsap.timeline();
-
-        if (isMobile) {
-          // Animación vertical para móvil
-          tl.to(leftContent, {
-            opacity: 1,
-            y: 0,
-            duration: 0.4,
-            ease: 'power2.out',
-          })
-            .to(
-              leftElements,
-              {
-                opacity: 1,
-                y: 0,
-                duration: 0.4,
-                ease: 'power2.out',
-                stagger: 0.06,
-              },
-              '-=0.3'
-            )
-            .to(
-              rightContent,
-              {
-                opacity: 1,
-                y: 0,
-                duration: 0.4,
-                ease: 'power2.out',
-              },
-              '-=0.3'
-            )
-            .to(
-              rightImages,
-              {
-                opacity: 1,
-                y: 0,
-                scale: 1,
-                duration: 0.4,
-                ease: 'power2.out',
-                stagger: 0.08,
-              },
-              '-=0.3'
-            );
-        } else {
-          // Animación horizontal para desktop
-          tl.to(leftContent, {
-            opacity: 1,
-            x: 0,
-            duration: 0.4,
-            ease: 'power2.out',
-          })
-            .to(
-              leftElements,
-              {
-                opacity: 1,
-                y: 0,
-                duration: 0.4,
-                ease: 'power2.out',
-                stagger: 0.06,
-              },
-              '-=0.3'
-            )
-            .to(
-              rightContent,
-              {
-                opacity: 1,
-                x: 0,
-                duration: 0.4,
-                ease: 'power2.out',
-              },
-              '-=0.3'
-            )
-            .to(
-              rightImages,
-              {
-                opacity: 1,
-                y: 0,
-                scale: 1,
-                duration: 0.4,
-                ease: 'power2.out',
-                stagger: 0.08,
-              },
-              '-=0.3'
-            );
+          const tl = gsap.timeline();
+          tl.to(leftContent, { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out' })
+            .to(leftElements, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', stagger: 0.06 }, '-=0.3')
+            .to(rightContent, { opacity: 1, x: 0, duration: 0.4, ease: 'power2.out' }, '-=0.3')
+            .to(rightImages, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: 'power2.out', stagger: 0.08 }, '-=0.3');
         }
       }, 50);
     };
@@ -321,74 +326,14 @@ export default function ProjectModal({
     };
   }, [isOpen, project]);
 
-  const handleClose = () => {
-    const overlay = overlayRef.current;
-    const modal = modalRef.current;
-    const leftContent = leftContentRef.current;
-    const rightContent = rightContentRef.current;
-    const closeButton = closeButtonRef.current;
-
-    if (!overlay || !modal || !leftContent || !rightContent) {
-      onClose();
-      return;
-    }
-
-    // Timeline de salida
-    const exitTl = gsap.timeline({
-      onComplete: () => {
-        onClose();
-      },
-    });
-
-    const isMobile = window.innerWidth < 768;
-    
-    exitTl
-      .to([leftContent, rightContent], {
-        opacity: 0,
-        x: isMobile ? 0 : (index) => (index === 0 ? -20 : 20),
-        y: isMobile ? 20 : 0,
-        duration: 0.3,
-        ease: 'power2.in',
-      })
-      .to(
-        closeButton,
-        {
-          opacity: 0,
-          scale: 0.8,
-          duration: 0.2,
-          ease: 'power2.in',
-        },
-        '-=0.2'
-      )
-      .to(
-        modal,
-        {
-          opacity: 0,
-          scale: 0.9,
-          y: 20,
-          filter: 'blur(5px)',
-          duration: 0.3,
-          ease: 'power2.in',
-        },
-        '-=0.2'
-      )
-      .to(
-        overlay,
-        {
-          opacity: 0,
-          duration: 0.3,
-          ease: 'power2.in',
-        },
-        '-=0.2'
-      );
-  };
+  
 
   if (!isOpen || !project) return null;
 
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      onClick={handleClose}
+      onClick={handleCloseCb}
     >
       {/* Overlay */}
       <div
@@ -406,7 +351,7 @@ export default function ProjectModal({
         {/* Close Button */}
         <button
           ref={closeButtonRef}
-          onClick={handleClose}
+          onClick={handleCloseCb}
           className="absolute top-4 right-2 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors z-10"
           aria-label={t('projects.modal.close')}
         >
@@ -466,9 +411,13 @@ export default function ProjectModal({
               <h3 className="text-sm uppercase tracking-wider text-gray-600 dark:text-gray-400 font-semibold mb-3">
                 {t('projects.modal.description')}
               </h3>
-              <p className="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
-                {getProjectText(project.fullDescription, language)}
-              </p>
+              <div 
+                className="text-base text-gray-700 dark:text-gray-300 leading-relaxed"
+                style={{ fontFamily: '"Fira", monospace' }}
+                dangerouslySetInnerHTML={{ 
+                  __html: processDescriptionHTML(getProjectText(project.fullDescription, language))
+                }}
+              />
             </div>
 
             {/* Dates */}
@@ -495,7 +444,9 @@ export default function ProjectModal({
                   <line x1="3" y1="10" x2="21" y2="10"></line>
                 </svg>
                 <p className="text-base text-gray-700 dark:text-gray-300 font-medium">
-                  {project.startDate} – {project.endDate}
+                  {project.startDate !== project.endDate
+                    ? `${project.startDate} – ${project.endDate}`
+                    : project.endDate}
                 </p>
               </div>
             </div>
@@ -516,6 +467,42 @@ export default function ProjectModal({
                 ))}
               </div>
             </div>
+
+            {/* Links */}
+            {project.links && project.links.length > 0 && (
+              <div className="mb-6">
+                <h3 className="text-sm uppercase tracking-wider text-gray-600 dark:text-gray-400 font-semibold mb-3">
+                  {language === 'es' ? 'Enlaces' : 'Links'}
+                </h3>
+                <div className="flex flex-wrap gap-3">
+                  {project.links.map((link, index) => (
+                    <a
+                      key={index}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium hover:border-[#ff9800] hover:text-[#ff9800] transition-all duration-200"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                      </svg>
+                      {getProjectText(link.name, language)}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Navigation Buttons */}
             <div className="flex items-center justify-center gap-4 mt-6 md:mt-auto pt-6 border-t border-gray-200 dark:border-gray-800">

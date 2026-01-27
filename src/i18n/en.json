@@ -34,6 +34,7 @@
     "availability": "Available for new projects",
     "description": "Computer Systems Engineer with a Master's in Web Site Direction and Engineering with over 8 years creating efficient digital experiences.",
     "buttonProjects": "View projects",
+    "buttonCv": "Download CV",
     "social": {
       "linkedin": "LinkedIn",
       "github": "GitHub",
@@ -99,6 +100,8 @@
         "tagline": "Thanks for exploring",
         "title": "Let's work together?",
         "description": "If you liked what you saw, I'd be delighted to talk about how we can create something amazing together.",
+        "whatsappButton": "Let's chat",
+        "whatsappMessage": "Hello, I would like to talk to you about a project",
         "button": "View all projects"
       }
     },
@@ -187,6 +190,8 @@
     "copy": "Copy email",
     "copied": "✓ Copied to clipboard",
     "send": "Send email",
+    "whatsapp": "Contact via WhatsApp",
+    "whatsappMessage": "Hello, I would like to contact you",
     "close": "Close modal"
   },
   "notFound": {

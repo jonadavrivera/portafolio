@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useHeroAnimation } from '../../hooks/useHeroAnimation';
 import { useEmailModal } from '../../hooks/useEmailModal';
-import { useLanguage as useLanguageContext } from '../../contexts/LanguageContext';
+import { useLanguage as useLanguageContext } from '../../contexts/useLanguage';
 import JonathanImage from '../../assets/images/jonathanrivera.webp';
 
 interface HeroSectionProps {
@@ -12,9 +12,8 @@ export default function HeroSection({ loaderComplete }: HeroSectionProps) {
   const { openModal } = useEmailModal();
   const { t } = useLanguageContext();
   const expandHeader = () => {
-    if ((window as any).expandHeader) {
-      (window as any).expandHeader();
-    }
+    const w = window as Window & { expandHeader?: () => void };
+    w.expandHeader?.();
   };
 
   const {
@@ -199,15 +198,25 @@ export default function HeroSection({ loaderComplete }: HeroSectionProps) {
         <div
           id="button-projects"
           ref={buttonProjectsRef}
-          className="flex md:col-span-3 order-4 md:order-2 items-center justify-start md:justify-end opacity-0"
+          className="flex flex-row md:flex-col md:col-span-3 order-4 md:order-2 items-center justify-between md:justify-end gap-3 opacity-0"
         >
           <a
             href="#proyectos"
-            className="group inline-flex items-center gap-3 dark:bg-white bg-[#ff9800] text-white dark:text-black px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition-all duration-300"
+            className="group inline-flex items-center gap-3 dark:bg-white bg-[#ff9800] text-sm md:text-base text-white dark:text-black px-4 md:px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition-all duration-300"
           >
             {t('hero.buttonProjects')}
             <span className="group-hover:translate-x-1 transition-transform duration-300">
               →
+            </span>
+          </a>
+          <a
+            href="/Jonathan_David_Rivera_CV.pdf"
+            download="jonathanrivera-cv.pdf"
+            className="group inline-flex items-center gap-3 dark:bg-white bg-[#ff9800] text-sm md:text-base text-white dark:text-black px-4 md:px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition-all duration-300"
+          >
+            {t('hero.buttonCv')}
+            <span className="group-hover:translate-x-1 transition-transform duration-300">
+              ↓
             </span>
           </a>
         </div>
@@ -315,7 +324,7 @@ export default function HeroSection({ loaderComplete }: HeroSectionProps) {
 <div
   id="about-me"
   ref={aboutMeRef}
-  className="md:col-span-12 order-6 mt-4 md:mt-6 mb-6 text-gray-700 dark:text-gray-300 text-base md:text-lg leading-relaxed"
+  className="md:col-span-12 order-6 mt-4 md:mt-6 mb-6 text-gray-700 dark:text-gray-300 text-base md:text-lg leading-relaxed opacity-0"
 >
   {/* Etiqueta / título pequeño */}
   <div className='text-center'>

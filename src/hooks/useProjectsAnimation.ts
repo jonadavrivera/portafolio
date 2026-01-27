@@ -19,8 +19,8 @@ export function useProjectsAnimation() {
     let proyectosTriggers: ScrollTrigger[] = [];
     let mobileAnimationsSetup = false;
     let mobileObservers: IntersectionObserver[] = [];
-    let mobileTouchTweens: Map<HTMLElement, gsap.core.Tween> = new Map();
-    let mobileScaleTweens: Map<HTMLElement, gsap.core.Tween> = new Map();
+    const mobileTouchTweens: Map<HTMLElement, gsap.core.Tween> = new Map();
+    const mobileScaleTweens: Map<HTMLElement, gsap.core.Tween> = new Map();
 
     function setupDesktopAnimations() {
       const wrapper = document.getElementById('cards-wrapper');
@@ -297,7 +297,7 @@ export function useProjectsAnimation() {
         card.addEventListener('touchend', touchEndHandler, { passive: true });
         
         // Guardar handlers para limpieza
-        (card as any).__touchHandlers = { touchStartHandler, touchEndHandler };
+        (card as HTMLElement & { __touchHandlers?: { touchStartHandler: EventListenerOrEventListenerObject; touchEndHandler: EventListenerOrEventListenerObject } }).__touchHandlers = { touchStartHandler, touchEndHandler };
       });
 
       // Animación del outro text
@@ -345,7 +345,7 @@ export function useProjectsAnimation() {
         if (trigger) {
           try {
             trigger.kill();
-          } catch (e) {
+          } catch {
             // El trigger ya fue eliminado o no existe
           }
         }
@@ -373,11 +373,11 @@ export function useProjectsAnimation() {
       // Limpiar event listeners de touch
       const cards = gsap.utils.toArray('.project-card-mobile') as HTMLElement[];
       cards.forEach((card) => {
-        const handlers = (card as any).__touchHandlers;
+        const handlers = (card as HTMLElement & { __touchHandlers?: { touchStartHandler: EventListenerOrEventListenerObject; touchEndHandler: EventListenerOrEventListenerObject } }).__touchHandlers;
         if (handlers) {
           card.removeEventListener('touchstart', handlers.touchStartHandler);
           card.removeEventListener('touchend', handlers.touchEndHandler);
-          delete (card as any).__touchHandlers;
+          delete (card as HTMLElement & { __touchHandlers?: unknown }).__touchHandlers;
         }
         // Resetear will-change
         card.style.willChange = 'auto';
@@ -485,7 +485,7 @@ export function useProjectsAnimation() {
         if (trigger) {
           try {
             trigger.kill();
-          } catch (e) {
+          } catch {
             // El trigger ya fue eliminado o no existe
           }
         }
@@ -513,11 +513,11 @@ export function useProjectsAnimation() {
       // Limpiar event listeners de touch
       const cards = gsap.utils.toArray('.project-card-mobile') as HTMLElement[];
       cards.forEach((card) => {
-        const handlers = (card as any).__touchHandlers;
+        const handlers = (card as HTMLElement & { __touchHandlers?: { touchStartHandler: EventListenerOrEventListenerObject; touchEndHandler: EventListenerOrEventListenerObject } }).__touchHandlers;
         if (handlers) {
           card.removeEventListener('touchstart', handlers.touchStartHandler);
           card.removeEventListener('touchend', handlers.touchEndHandler);
-          delete (card as any).__touchHandlers;
+          delete (card as HTMLElement & { __touchHandlers?: unknown }).__touchHandlers;
         }
         // Resetear will-change
         card.style.willChange = 'auto';

@@ -1,7 +1,7 @@
-import React from 'react';
+// React import not required with the JSX transform
 import { useConclusionAnimation } from '../../hooks/useConclusionAnimation';
 import { useEmailModal } from '../../hooks/useEmailModal';
-import { useLanguage as useLanguageContext } from '../../contexts/LanguageContext';
+import { useLanguage as useLanguageContext } from '../../contexts/useLanguage';
 
 export default function ConclusionSection() {
   const { conclusionTitleRef, conclusionTextRef, contactButtonRef } =
@@ -9,21 +9,7 @@ export default function ConclusionSection() {
   const { openModal } = useEmailModal();
   const { t } = useLanguageContext();
 
-  React.useEffect(() => {
-    const contactButton = contactButtonRef.current;
-    if (contactButton) {
-      contactButton.addEventListener('click', (e) => {
-        e.preventDefault();
-        openModal();
-      });
-      return () => {
-        contactButton.removeEventListener('click', (e) => {
-          e.preventDefault();
-          openModal();
-        });
-      };
-    }
-  }, [openModal]);
+  // Use declarative onClick on the button instead of imperative listeners
 
   return (
     <section
@@ -47,6 +33,10 @@ export default function ConclusionSection() {
         {t('conclusion.text2')}
       </p>
       <button
+        onClick={(e) => {
+          e.preventDefault();
+          openModal();
+        }}
         id="contact-me-button"
         ref={contactButtonRef}
         className="dark:bg-white dark:text-black bg-[#ff9800] text-white font-semibold px-6 py-3 rounded-3xl hover:bg-[#e68900] transition-colors flex items-center justify-center gap-2 mt-4"

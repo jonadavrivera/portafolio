@@ -89,11 +89,14 @@ describe('Proyectos', () => {
   beforeEach(() => {
     localStorage.clear();
     // Mock de window.expandHeader
-    (window as any).expandHeader = vi.fn();
+    const w = window as Window & { expandHeader?: () => void };
+    const expandHeaderMock = vi.fn() as unknown as () => void;
+    w.expandHeader = expandHeaderMock;
   });
 
   afterEach(() => {
-    delete (window as any).expandHeader;
+    const w = window as Window & { expandHeader?: () => void };
+    delete w.expandHeader;
   });
 
   it('debería renderizar el componente Proyectos', () => {

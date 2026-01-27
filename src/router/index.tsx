@@ -1,8 +1,5 @@
-import { createBrowserRouter, Outlet } from "react-router-dom";
-import Home from "../pages/Home";
-import Proyectos from "../pages/Proyectos";
-import NotFound from "../pages/NotFound";
-import PageTransition from "../components/layout/PageTransition";
+import { Outlet } from 'react-router-dom';
+import PageTransition from '../components/layout/PageTransition';
 
 function Layout() {
   return (
@@ -12,22 +9,4 @@ function Layout() {
   );
 }
 
-export const router = createBrowserRouter([
-    {
-        element: <Layout />,
-        children: [
-            {
-                path: "/",
-                element: <Home />,
-            },
-            {
-                path: "/proyectos",
-                element: <Proyectos />,
-            },
-            {
-                path: "*",
-                element: <NotFound />,
-            }
-        ]
-    }
-]);
+export default Layout;
