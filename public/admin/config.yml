@@ -1,0 +1,86 @@
+backend:
+  name: test-repo
+local_backend: true
+
+media_folder: "public/assets/images/proyectos"
+public_folder: "/assets/images/proyectos"
+
+collections:
+  - name: "portfolio"
+    label: "Portafolio"
+    delete: false
+    files:
+      - label: "Proyectos"
+        name: "projects"
+        file: "src/data/projects.json"
+        identifier_field: "id"
+        fields:
+          - label: "Proyectos Destacados (Featured)"
+            name: "featured"
+            widget: "list"
+            default_slug: "{{title.es}}-{{uuid}}"
+            fields: &project_fields
+              - { label: "ID", name: "id", widget: "hidden", default: "{{slug}}" }
+              - label: "Título"
+                name: "title"
+                widget: "object"
+                fields:
+                  - { label: "Español", name: "es", widget: "string" }
+                  - { label: "Inglés", name: "en", widget: "string" }
+              - label: "Categoría"
+                name: "category"
+                widget: "object"
+                fields:
+                  - { label: "Español", name: "es", widget: "string" }
+                  - { label: "Inglés", name: "en", widget: "string" }
+              - { label: "Imagen de Reconocimiento", name: "recognition", widget: "image", required: false }
+              - { label: "Imagen de Vista Previa", name: "previewImage", widget: "image" }
+              - label: "Descripción Corta"
+                name: "shortDescription"
+                widget: "object"
+                fields:
+                  - { label: "Español", name: "es", widget: "text" }
+                  - { label: "Inglés", name: "en", widget: "text" }
+              - { label: "Tecnologías", name: "technologies", widget: "list" }
+              - label: "Descripción Completa"
+                name: "fullDescription"
+                widget: "object"
+                fields:
+                  - { label: "Español", name: "es", widget: "markdown" }
+                  - { label: "Inglés", name: "en", widget: "markdown" }
+              - { label: "Año Inicio", name: "startDate", widget: "string" }
+              - { label: "Año Fin", name: "endDate", widget: "string" }
+              - label: "Cabecera (Header)"
+                name: "header"
+                widget: "object"
+                fields:
+                  - { label: "Español", name: "es", widget: "string" }
+                  - { label: "Inglés", name: "en", widget: "string" }
+              - label: "Galería de Imágenes"
+                name: "images"
+                widget: "list"
+                fields:
+                  - { label: "URL Imagen", name: "url", widget: "image" }
+                  - label: "Título"
+                    name: "title"
+                    widget: "object"
+                    fields:
+                      - { label: "ES", name: "es", widget: "string" }
+                      - { label: "EN", name: "en", widget: "string" }
+                  - label: "Descripción"
+                    name: "description"
+                    widget: "object"
+                    fields:
+                      - { label: "ES", name: "es", widget: "string" }
+                      - { label: "EN", name: "en", widget: "string" }
+              - label: "Links"
+                name: "links"
+                widget: "list"
+                fields:
+                  - { label: "URL", name: "url", widget: "string" }
+                  - { label: "Nombre del Link", name: "name", widget: "object", fields: [{label: "ES", name: "es", widget: "string"}, {label: "EN", name: "en", widget: "string"}] }
+
+          - label: "Todos los Proyectos (All)"
+            name: "all"
+            widget: "list"
+            fields: *project_fields

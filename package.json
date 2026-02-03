@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "cms": "decap-server",
+    "admin": "concurrently \"npx decap-server\" \"npm run dev\"",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest",
@@ -33,6 +35,8 @@
     "@vitejs/plugin-react": "^5.1.1",
     "@vitest/coverage-v8": "^4.0.14",
     "@vitest/ui": "^4.0.14",
+    "concurrently": "^9.2.1",
+    "decap-server": "^3.5.0",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
