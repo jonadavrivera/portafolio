@@ -39,7 +39,7 @@ export default function ConclusionSection() {
         }}
         id="contact-me-button"
         ref={contactButtonRef}
-        className="dark:bg-white dark:text-black bg-[#ff9800] text-white font-semibold px-6 py-3 rounded-3xl hover:bg-[#e68900] transition-colors flex items-center justify-center gap-2 mt-4"
+        className="dark:bg-white dark:text-black bg-[#ff9800] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#e68900] transition-colors flex items-center justify-center gap-2 mt-4"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"

@@ -1,6 +1,19 @@
 import { useCareerAnimation } from '../../hooks/useSectionAnimations';
 import { useLanguage as useLanguageContext } from '../../contexts/useLanguage';
 
+// const EyeIcon = () => (
+//   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+//     <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+//     <circle cx="12" cy="12" r="3"/>
+//   </svg>
+// );
+
+const StarIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#ff9800" stroke="none">
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+  </svg>
+);
+
 export default function CareerSection() {
   const {
     estudiosTitleRef,
@@ -14,357 +27,139 @@ export default function CareerSection() {
   return (
     <section
       id="estudios"
-      className="min-h-screen flex flex-col items-center justify-center px-6"
+      className="relative w-full bg-[#080808]/30 py-24 overflow-hidden border-t border-white/5"
     >
-      <h2
-        id="estudios-title"
-        ref={estudiosTitleRef}
-        className="text-4xl font-bold text-center mb-12 relative inline-block mx-auto mt-12"
-        aria-label="Formación académica"
-      >
-        <span className="relative inline-block after:content-[''] after:block after:h-[3px] after:bg-gradient-to-r after:from-[#ff9800] after:to-[#ff9800] after:w-full after:mt-2 mr-3">
-          {t('career.title')}
-        </span>
-        <span className="text-[#ff9800]">{t('career.titleHighlight')}</span>
-      </h2>
-      <p
-        id="estudios-description"
-        ref={estudiosDescriptionRef}
-        className="text-gray-700 dark:text-gray-400 text-center mb-16 max-w-2xl mx-auto"
-      >
-        {t('career.description')}
-      </p>
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        
+        {/* ENCABEZADO */}
+        <div className="flex flex-col mb-20 border-l-4 border-[#ff9800] pl-6">
+          <h2
+            ref={estudiosTitleRef}
+            className="text-3xl md:text-5xl font-black text-white tracking-tight opacity-0 will-change-opacity"
+          >
+            {t('career.title')}<span className="text-[#ff9800]">_</span>{t('career.titleHighlight')}
+          </h2>
+          <p ref={estudiosDescriptionRef} className="text-gray-500 font-mono text-sm mt-3 opacity-0 will-change-opacity">
+            // {t('career.description')}
+          </p>
+        </div>
 
-      <div id="estudios-cards" className="w-full space-y-8">
-        {/* Maestría */}
-        <div
-          id="card-maestria"
-          ref={cardMaestriaRef}
-          className="w-full border border-[rgba(189,189,189,0.22)] rounded-3xl p-8 md:p-12 backdrop-blur-[10px] 
-          dark:[background:linear-gradient(var(--tc-bg-3),var(--tc-bg-3))_padding-box,linear-gradient(var(--angle),var(--tc-bg-3)_90%,var(--primary-color)_100%)_border-box]
-          [background:linear-gradient(var(--tc-bg-1),var(--tc-bg-1))_padding-box,linear-gradient(var(--angle),var(--tc-bg-1)_90%,var(--primary-color)_100%)_border-box]
-          [animation:rotate_6s_linear_infinite]"
-        >
-          <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-stretch relative">
-            <div className="flex-shrink-0 md:w-2/5 space-y-6 text-center md:text-left relative pr-0 md:pr-8">
-              <div className="absolute right-0 top-0 bottom-0 w-px bg-[rgba(189,189,189,0.22)] hidden md:block"></div>
-              <div>
-                <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-500 font-semibold">
-                  {t('career.period')}
-                </span>
-                <div className="flex items-center justify-center md:justify-start gap-2 mt-2">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="text-[#ff9800]"
-                  >
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                  </svg>
-                  <p className="text-gray-700 dark:text-gray-300 font-semibold text-lg">2023 – 2024</p>
-                </div>
-              </div>
+        {/* LISTA ESTILO ÍNDICE */}
+        <div className="w-full border-t border-white/10 flex flex-col">
 
-              <div>
-                <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-500 font-semibold">
-                  {t('career.university')}
-                </span>
-                <p className="text-xl font-bold text-[#ff9800] mt-2">UNIR México</p>
+          {/* === FILA 1: MAESTRÍA === */}
+          <div ref={cardMaestriaRef} className="group relative w-full py-12 md:py-16 border-b border-white/10 transition-colors duration-500 flex flex-col lg:flex-row gap-4 md:gap-8 items-start opacity-0 will-change-opacity">
+            
+            <div className="lg:w-1/4 flex flex-col">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="w-2 h-2 rounded-full bg-[#ff9800]"></span>
+                <span className="text-[#ff9800] font-mono text-sm font-bold tracking-widest">2023 — 2024</span>
               </div>
+              <span className="text-gray-400 font-mono text-sm uppercase tracking-widest">
+                [ {t('career.degree')} ]
+              </span>
             </div>
 
-            <div className="absolute left-[calc(40%-2rem)] top-1/2 transform -translate-y-1/2 z-10 hidden md:flex">
-              <div className="w-16 h-16 bg-gradient-to-br from-[#ff9800] to-[#ffc107] rounded-2xl flex items-center justify-center shadow-lg">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="32"
-                  height="32"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                </svg>
-              </div>
-            </div>
-            <div className="flex-shrink-0 flex items-center justify-center md:hidden">
-              <div className="w-16 h-16 bg-gradient-to-br from-[#ff9800] to-[#ffc107] rounded-2xl flex items-center justify-center shadow-lg">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="32"
-                  height="32"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                </svg>
-              </div>
-            </div>
-
-            <div className="flex-1 md:w-3/5 space-y-4 pl-0 md:pl-6">
-              <div>
-                <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-500 font-semibold">
-                  {t('career.degree')}
-                </span>
-                <h3 className="text-2xl md:text-3xl font-bold text-black dark:text-white mt-2 leading-tight">
-                  {t('career.maestria.title')}
-                </h3>
-              </div>
-
-              <div>
-                <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-500 font-semibold">
-                  {t('experience.description')}
-                </span>
-                <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-base md:text-lg mt-2">
-                  {t('career.maestria.description')}
+            <div className="lg:w-2/4 flex flex-col">
+              <h3 className="text-2xl md:text-3xl font-bold text-white leading-snug transition-colors duration-500">
+                {t('career.maestria.title')}
+              </h3>
+              <div className="flex items-center gap-3 ">
+                <div className="w-12 h-px bg-white/20 mt-2"></div>
+                <p className="text-base text-gray-400 mt-2 font-light italic">
+                  UNIR México
                 </p>
               </div>
             </div>
+
+            <div className="lg:w-1/4 flex flex-col">
+              <p className="text-gray-400 text-sm leading-relaxed font-light mb-12">
+                {t('career.maestria.description')}
+              </p>
+            </div>
           </div>
-        </div>
 
-        {/* Certificado */}
-        <div
-          id="card-certificado"
-          ref={cardCertificadoRef}
-          className="w-full border border-[rgba(189,189,189,0.22)] rounded-3xl p-8 md:p-12 backdrop-blur-[10px] 
-          dark:[background:linear-gradient(var(--tc-bg-3),var(--tc-bg-3))_padding-box,linear-gradient(var(--angle),var(--tc-bg-3)_90%,var(--primary-color)_100%)_border-box]
-          [background:linear-gradient(var(--tc-bg-1),var(--tc-bg-1))_padding-box,linear-gradient(var(--angle),var(--tc-bg-1)_90%,var(--primary-color)_100%)_border-box]
-          [animation:rotate_6s_linear_infinite]"
-        >
-          <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-stretch relative">
-            <div className="absolute left-[40%] top-0 bottom-0 w-px bg-[rgba(189,189,189,0.22)] hidden md:block"></div>
-
-            <div className="flex-shrink-0 md:w-2/5 space-y-6 text-center md:text-left pr-0 md:pr-8">
-              <div>
-                <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-500 font-semibold">
-                  {t('career.period')}
-                </span>
-                <div className="flex items-center justify-center md:justify-start gap-2 mt-2">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="text-[#ff9800]"
-                  >
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                  </svg>
-                  <p className="text-gray-700 dark:text-gray-300 font-semibold text-lg">2024 – 2025</p>
-                </div>
+          {/* === FILA 2: CERTIFICADO === */}
+          <div ref={cardCertificadoRef} className="group relative w-full py-12 md:py-16 border-b border-white/10 flex flex-col lg:flex-row gap-8 lg:gap-16 items-start opacity-0 will-change-opacity">
+            
+            <div className="lg:w-1/4 flex flex-col">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-[#ff9800] font-mono text-sm font-bold tracking-widest">2024 — 2025</span>
               </div>
+              <span className="text-gray-400 font-mono text-sm uppercase tracking-widest">
+                [ Certificación ]
+              </span>
+            </div>
 
-              <div>
-                <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-500 font-semibold">
-                  {t('career.university')}
-                </span>
-                <p className="text-xl font-bold text-[#ff9800] mt-2">
+            <div className="lg:w-2/4 flex flex-col">
+              <h3 className="text-2xl md:text-3xl font-bold text-white leading-snug transition-all duration-500">
+                {t('career.certificado.title')}
+              </h3>
+              <div className="flex items-center gap-3 ">
+                <div className="w-12 h-px bg-white/20 mt-2"></div>
+                <p className="text-base text-gray-400 mt-2 font-light italic">
                   MIU City University Miami
                 </p>
               </div>
             </div>
 
-            <div className="absolute left-[calc(40%-2rem)] top-1/2 transform -translate-y-1/2 z-10 hidden md:flex">
-              <div className="w-16 h-16 bg-gradient-to-br from-[#ff9800] to-[#ffc107] rounded-2xl flex items-center justify-center shadow-lg">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="32"
-                  height="32"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                  <line x1="16" y1="2" x2="16" y2="6"></line>
-                  <line x1="8" y1="2" x2="8" y2="6"></line>
-                  <line x1="3" y1="10" x2="21" y2="10"></line>
-                  <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"></path>
-                </svg>
-              </div>
-            </div>
-            <div className="flex-shrink-0 flex items-center justify-center md:hidden">
-              <div className="w-16 h-16 bg-gradient-to-br from-[#ff9800] to-[#ffc107] rounded-2xl flex items-center justify-center shadow-lg">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="32"
-                  height="32"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                  <line x1="16" y1="2" x2="16" y2="6"></line>
-                  <line x1="8" y1="2" x2="8" y2="6"></line>
-                  <line x1="3" y1="10" x2="21" y2="10"></line>
-                  <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"></path>
-                </svg>
-              </div>
-            </div>
-
-            <div className="flex-1 md:w-3/5 space-y-4 pl-0 md:pl-6">
-              <div>
-                <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-500 font-semibold">
-                  Carrera
-                </span>
-                <h3 className="text-2xl md:text-3xl font-bold text-black dark:text-white mt-2 leading-tight">
-                  {t('career.certificado.title')}
-                </h3>
-              </div>
-
-              <div>
-                <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-500 font-semibold">
-                  {t('experience.description')}
-                </span>
-                <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-base md:text-lg mt-2">
+            <div className="lg:w-1/4 flex flex-col">
+              <p className="text-gray-400 text-sm leading-relaxed font-light mb-12">
                 {t('career.certificado.description')}
-                </p>
-              </div>
+              </p>
             </div>
           </div>
-        </div>
 
-        {/* Ingeniería */}
-        <div
-          id="card-ingenieria"
-          ref={cardIngenieriaRef}
-          className="w-full border border-[rgba(189,189,189,0.22)] rounded-3xl p-8 md:p-12 backdrop-blur-[10px] 
-          dark:[background:linear-gradient(var(--tc-bg-3),var(--tc-bg-3))_padding-box,linear-gradient(var(--angle),var(--tc-bg-3)_90%,var(--primary-color)_100%)_border-box]
-          [background:linear-gradient(var(--tc-bg-1),var(--tc-bg-1))_padding-box,linear-gradient(var(--angle),var(--tc-bg-1)_90%,var(--primary-color)_100%)_border-box]
-          [animation:rotate_6s_linear_infinite]"
-        >
-          <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-stretch relative">
-            <div className="flex-shrink-0 md:w-2/5 space-y-6 text-center md:text-left relative pr-0 md:pr-8">
-              <div className="absolute right-0 top-0 bottom-0 w-px bg-[rgba(189,189,189,0.22)] hidden md:block"></div>
-              <div>
-                <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-500 font-semibold">
-                  {t('career.period')}
-                </span>
-                <div className="flex items-center justify-center md:justify-start gap-2 mt-2">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="text-[#ff9800]"
-                  >
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                  </svg>
-                  <p className="text-gray-700 dark:text-gray-300 font-semibold text-lg">2013 – 2016</p>
-                </div>
+          {/* === FILA 3: INGENIERÍA Y BOTÓN === */}
+          <div ref={cardIngenieriaRef} className="group relative w-full py-12 md:py-16 border-b border-white/10 flex flex-col lg:flex-row gap-8 lg:gap-16 items-start opacity-0 will-change-opacity">
+            
+            <div className="lg:w-1/4 flex flex-col">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-[#ff9800] font-mono text-sm font-bold tracking-widest">2013 — 2016</span>
               </div>
+              <span className="text-gray-400 font-mono text-sm uppercase tracking-widest">
+                [ Carrera ]
+              </span>
+            </div>
 
-              <div>
-                <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-500 font-semibold">
-                  {t('career.university')}
-                </span>
-                <p className="text-xl font-bold text-[#ff9800] mt-2">
+            <div className="lg:w-2/4 flex flex-col">
+              <h3 className="text-2xl md:text-3xl font-bold text-white leading-snug transition-all duration-500">
+                {t('career.ingenieria.title')}
+              </h3>
+              <div className="flex items-center gap-3 ">
+                <div className="w-12 h-px bg-white/20 mt-2"></div>
+                <p className="text-base text-gray-400 mt-2 font-light italic">
                   Universidad Tres Culturas
                 </p>
               </div>
-            </div>
-
-            <div className="absolute left-[calc(40%-2rem)] top-1/2 transform -translate-y-1/2 z-10 hidden md:flex">
-              <div className="w-16 h-16 bg-gradient-to-br from-[#ff9800] to-[#ffc107] rounded-2xl flex items-center justify-center shadow-lg">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="32"
-                  height="32"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+              
+              <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-4">
+                <div className="flex items-center gap-2 text-[#ff9800]">
+                  <StarIcon />
+                  <span className="font-mono text-xs uppercase tracking-widest font-bold">
+                    {t('career.ingenieria.recognition')}
+                  </span>
+                </div>
+                
+                {/* <button 
+                  onClick={handleOpenImage}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-transparent border border-[#ff9800]/50 text-[#ff9800] hover:bg-[#ff9800] hover:text-black transition-all duration-300 font-mono text-xs uppercase tracking-widest rounded-sm group/btn"
                 >
-                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                  <line x1="8" y1="21" x2="16" y2="21"></line>
-                  <line x1="12" y1="17" x2="12" y2="21"></line>
-                </svg>
-              </div>
-            </div>
-            <div className="flex-shrink-0 flex items-center justify-center md:hidden">
-              <div className="w-16 h-16 bg-gradient-to-br from-[#ff9800] to-[#ffc107] rounded-2xl flex items-center justify-center shadow-lg">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="32"
-                  height="32"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                  <line x1="8" y1="21" x2="16" y2="21"></line>
-                  <line x1="12" y1="17" x2="12" y2="21"></line>
-                </svg>
+                  <span className="group-hover/btn:scale-110 transition-transform">
+                    <EyeIcon />
+                  </span>
+                  Ver Credencial
+                </button> */}
               </div>
             </div>
 
-            <div className="flex-1 md:w-3/5 space-y-4 pl-0 md:pl-6">
-              <div>
-                <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-500 font-semibold">
-                  Carrera
-                </span>
-                <h3 className="text-2xl md:text-3xl font-bold text-black dark:text-white mt-2 leading-tight">
-                  {t('career.ingenieria.title')}
-                </h3>
-              </div>
-
-              <div>
-                <span className="text-xs uppercase tracking-wider text-gray-700 dark:text-gray-500 font-semibold">
-                  {t('experience.description')}
-                </span>
-                <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-base md:text-lg mt-2">
+            <div className="lg:w-1/4 flex flex-col">
+              <p className="text-gray-400 text-sm leading-relaxed font-light mb-12">
                 {t('career.ingenieria.description')}
-                </p>
-                <small className="text-gray-500 dark:text-gray-300 text-xs">
-                  {t('career.ingenieria.recognition')}
-                </small>
-              </div>
+              </p>
             </div>
           </div>
+
         </div>
       </div>
     </section>

@@ -248,16 +248,11 @@
         "TypeScript",
         "Vite",
         "Tailwind CSS v4",
-        "React Router DOM",
         "Axios",
         "PHP 8.2",
         "Slim Framework 4",
         "MySQL 8",
-        "Eloquent ORM",
-        "Firebase JWT",
-        "PhpSpreadsheet",
-        "Respect Validation",
-        "Nginx/Apache"
+        "PhpSpreadsheet"
       ],
       "fullDescription": {
         "es": "Sistema web desarrollado para gestionar el registro de participantes en un concurso promocional, permitiendo capturar datos de compra, validar información, subir comprobantes y administrar registros desde un panel protegido.<br><br>La aplicación está dividida en <b>dos capas independientes</b>:<br>• Un frontend en <b>React y TypeScript</b><br>• Un backend en <b>PHP con Slim Framework 4</b><br><br><b>En el frontend</b> se implementó una SPA construida con <b>React 19</b>, Vite y React Router DOM, utilizando <b>Tailwind CSS v4</b> para el diseño responsivo. El formulario de registro integra validaciones en tiempo real, manejo de errores y estados de carga, subida de imágenes con vista previa y restricciones de tamaño, además de un selector de fecha personalizado acotado a un rango específico de la promoción. Axios se utiliza para la comunicación con la API y se cuidan los estados de éxito, error y deshabilitado durante el envío.<br><br><b>El backend</b> está desarrollado en <b>PHP 8.2+</b> con Slim Framework 4, siguiendo una arquitectura con controladores, middleware y servicios reutilizables. La API REST expone endpoints protegidos para el registro de participantes y la administración de datos. La autenticación del panel administrativo se realiza mediante <b>JWT utilizando Firebase JWT</b>, y se configura un sistema de rate limiting por IP para prevenir spam y abusos. La validación de datos se implementa con <b>Respect Validation</b>, incluyendo reglas personalizadas para campos como tickets, montos y fechas.<br><br>La persistencia de datos se maneja con <b>MySQL 8.0+</b> y Eloquent ORM, definiendo modelos y relaciones para participantes, compras y archivos asociados. La subida de comprobantes (imágenes) se almacena en el servidor, guardando rutas accesibles desde el panel. Para el área administrativa se desarrolló un panel donde es posible listar, filtrar y revisar registros, así como exportarlos a Excel mediante <b>PhpSpreadsheet</b>, incluyendo las URLs de las imágenes de comprobantes.<br><br><b>A nivel de infraestructura</b> se emplean Nginx o Apache según el entorno, CORS configurado para el dominio del frontend, gestión de variables de entorno con dotenv y un sistema de rate limiting personalizado para proteger la API. El resultado es una solución funcional, escalable y segura para campañas promocionales con necesidad de registro masivo y revisión administrativa.",

@@ -210,8 +210,8 @@ export default function HeroSection({ loaderComplete }: HeroSectionProps) {
             </span>
           </a>
           <a
-            href="/Jonathan_David_Rivera_CV.pdf"
-            download="jonathanrivera-cv.pdf"
+            href="/CV_Jonathan_David_Rivera.pdf"
+            download="CV_Jonathan_David_Rivera.pdf"
             className="group inline-flex items-center gap-3 dark:bg-white bg-[#ff9800] text-sm md:text-base text-white dark:text-black px-4 md:px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition-all duration-300"
           >
             {t('hero.buttonCv')}

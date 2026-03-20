@@ -215,28 +215,28 @@ export function useTechnologiesAnimation() {
       });
 
       // Animación de iconos
-      const techIcons = document.querySelectorAll('.tech-icon');
+      // const techIcons = document.querySelectorAll('.tech-icon');
 
-      techIcons.forEach((icon, index) => {
-        if (!icon) return;
+      // techIcons.forEach((icon, index) => {
+      //   if (!icon) return;
 
-        gsap.set(icon, {
-          y: 0,
-        });
+      //   gsap.set(icon, {
+      //     y: 0,
+      //   });
 
-        const movementAmount = 8;
-        const duration = 2 + (index % 3) * 0.5;
-        const delay = (index % 4) * 0.2;
+      //   const movementAmount = 4;
+      //   const duration = 1 + (index % 3) * 0.5;
+      //   const delay = (index % 4) * 0.2;
 
-        gsap.to(icon, {
-          y: movementAmount,
-          duration: duration,
-          ease: 'sine.inOut',
-          delay: delay,
-          yoyo: true,
-          repeat: -1,
-        });
-      });
+      //   gsap.to(icon, {
+      //     y: movementAmount,
+      //     duration: duration,
+      //     ease: 'sine.inOut',
+      //     delay: delay,
+      //     yoyo: true,
+      //     repeat: -1,
+      //   });
+      // });
 
       triggersCreated = true;
     }

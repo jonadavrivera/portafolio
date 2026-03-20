@@ -67,6 +67,38 @@ export default function ProjectModal({
     rightContentRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // Bloquear scroll del body cuando el modal está abierto
+  useEffect(() => {
+    if (isOpen) {
+      // Pausar Lenis si está disponible
+      const lenis = (window as any).lenis;
+      if (lenis) {
+        lenis.stop();
+      }
+      
+      // Simplemente bloquear el overflow sin cambiar position
+      document.body.style.overflow = 'hidden';
+    } else {
+      // Reanudar Lenis si está disponible
+      const lenis = (window as any).lenis;
+      if (lenis) {
+        lenis.start();
+      }
+      
+      // Restaurar el scroll
+      document.body.style.overflow = '';
+    }
+
+    return () => {
+      // Cleanup al desmontar
+      const lenis = (window as any).lenis;
+      if (lenis) {
+        lenis.start();
+      }
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
+
   // Navegación con teclado
   const handleCloseCb = useCallback(() => {
     const overlay = overlayRef.current;
@@ -332,7 +364,7 @@ export default function ProjectModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
       onClick={handleCloseCb}
     >
       {/* Overlay */}
@@ -344,7 +376,7 @@ export default function ProjectModal({
       {/* Modal Content */}
       <div
         ref={modalRef}
-        className="relative bg-white dark:bg-[#1a1a1a] rounded-3xl shadow-2xl max-w-7xl w-full h-[90vh] md:h-[90vh] flex flex-col overflow-hidden"
+        className="relative bg-white dark:bg-[#1a1a1a] rounded-3xl shadow-2xl max-w-7xl w-full h-[90vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
 
@@ -373,12 +405,12 @@ export default function ProjectModal({
         </button>
 
         {/* Content Container - Single scroll en móvil, doble scroll en desktop */}
-        <div ref={contentContainerRef} className="flex-1 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden">
+        <div ref={contentContainerRef} className="flex-1 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden min-h-0" data-lenis-prevent>
           {/* Left Side - Project Info */}
           <div
             ref={leftContentRef}
-            className="w-full md:w-1/2 flex flex-col md:overflow-y-auto p-6 md:p-8 border-r-0 md:border-r border-b md:border-b-0 border-gray-200 dark:border-gray-800"
-            style={{ scrollbarWidth: 'thin' }}
+            className="w-full md:w-1/2 flex flex-col overflow-y-auto p-6 md:p-8 border-r-0 md:border-r border-b md:border-b-0 border-gray-200 dark:border-gray-800"
+            data-lenis-prevent
           >
             {/* Header */}
             {project.header && (
@@ -569,8 +601,8 @@ export default function ProjectModal({
           {/* Right Side - Images */}
           <div
             ref={rightContentRef}
-            className="w-full md:w-1/2 md:overflow-y-auto p-6 md:p-8 bg-gray-50 dark:bg-[#0f0f0f] md:rounded-r-3xl"
-            style={{ scrollbarWidth: 'thin' }}
+            className="w-full md:w-1/2 overflow-y-auto p-6 md:p-8 bg-gray-50 dark:bg-[#0f0f0f] md:rounded-r-3xl"
+            data-lenis-prevent
           >
             {project.images && project.images.length > 0 ? (
               <div className="space-y-6">
@@ -618,6 +650,41 @@ export default function ProjectModal({
           </div>
         </div>
       </div>
+
+      {/* Estilos para el scrollbar */}
+      <style>{`
+        /* Scrollbar para navegadores webkit (Chrome, Safari, Edge) */
+        [data-lenis-prevent]::-webkit-scrollbar {
+          width: 8px;
+        }
+
+        [data-lenis-prevent]::-webkit-scrollbar-track {
+          background: rgba(0, 0, 0, 0.1);
+          border-radius: 4px;
+        }
+
+        [data-lenis-prevent]::-webkit-scrollbar-thumb {
+          background: rgba(255, 152, 0, 0.3);
+          border-radius: 4px;
+        }
+
+        [data-lenis-prevent]::-webkit-scrollbar-thumb:hover {
+          background: rgba(255, 152, 0, 0.5);
+        }
+
+        /* Para navegadores Firefox */
+        [data-lenis-prevent] {
+          scrollbar-width: thin;
+          scrollbar-color: rgba(255, 152, 0, 0.3) rgba(0, 0, 0, 0.1);
+        }
+
+        /* Asegurar que el scroll funcione */
+        [data-lenis-prevent] {
+          overflow-y: auto !important;
+          overscroll-behavior: contain;
+          -webkit-overflow-scrolling: touch;
+        }
+      `}</style>
     </div>
   );
 }

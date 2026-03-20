@@ -55,8 +55,8 @@ export default function MobileMenu({ menuRef }: MobileMenuProps) {
       className="fixed top-[88px] right-0 w-full h-[calc(100vh-88px)] bg-[rgba(16,16,16,0.95)] flex flex-col items-center justify-center text-lg font-medium transform translate-x-full transition-transform duration-500 ease-in-out md:hidden z-40 backdrop-blur-[6px]"
     >
       <a
-        href="/"
-        onClick={(e) => handleNavClick(e, '/')}
+        href="/#inicio"
+        onClick={(e) => handleNavClick(e, '/#inicio')}
         className="block text-white py-4 px-2 w-full text-center hover:bg-[rgba(255,255,255,0.04)]"
       >
         {t('header.nav.inicio')}

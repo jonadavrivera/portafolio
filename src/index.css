@@ -7,13 +7,30 @@
   --tc-bg-1: #fff;
 }
 
-body {
-  @apply bg-white dark:bg-[#212529] text-[#0f0f0f] dark:text-white transition-colors duration-300;
-
+/* Recomendado por Lenis para asegurar compatibilidad */
+html.lenis, html.lenis body {
+  height: auto;
 }
 
-p,span,h1,h2,h3,h4,h5,h6,a, button li{
-  font-family: "Fira";
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important; /* Desactivar scroll nativo si existe */
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none; /* Mejora rendimiento al scrollear sobre iframes */
+}
+
+body {
+  @apply bg-white dark:bg-[#212529] text-[#0f0f0f] dark:text-white transition-colors duration-300;
+  font-family: "Fira", monospace;
 }
 
 @keyframes rotate {

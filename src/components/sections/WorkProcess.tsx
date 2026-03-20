@@ -10,26 +10,36 @@ export default function WorkProcess() {
   } = useWorkProcessAnimation();
   const { t } = useLanguageContext();
 
+  const workTitle = t('workProcess.title');
+  const workTitleHighlight = t('workProcess.titleHighlight');
+  const titleParts = workTitle
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .concat(workTitleHighlight ? [workTitleHighlight] : []);
+
   return (
     <section
       id="proceso-trabajo"
-      className="w-full px-6 py-16 bg-transparent"
+      className="relative w-full bg-[#080808]/30 px-6 py-24 overflow-hidden border-t border-white/5"
     >
       <div className="max-w-6xl mx-auto">
         {/* Título general de la sección */}
-        <div className="mb-10 text-center">
+        <div className="mb-16 border-l-4 border-[#ff9800] pl-6">
           <h2
             id="proceso-trabajo-title"
             ref={procesoTitleRef}
-            className="text-4xl font-bold text-center mb-12 relative inline-block mx-auto"
+            className="text-3xl md:text-5xl font-black text-white tracking-tight"
             aria-label="Proceso de trabajo"
           >
-            <span className="relative inline-block after:content-[''] after:block after:h-[3px] after:bg-gradient-to-r after:from-[#ff9800] after:to-[#ff9800] after:w-full after:mt-2 mr-3">
-              {t('workProcess.title')}
-            </span>
-            <span className="text-[#ff9800]">{t('workProcess.titleHighlight')}</span>
+            {titleParts.map((part, idx) => (
+              <span key={`${part}-${idx}`}>
+                {idx > 0 && <span className="text-[#ff9800]">_</span>}
+                {part}
+              </span>
+            ))}
           </h2>
-          <p className="mt-3 text-sm md:text-base text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          <p className="mt-3 text-sm md:text-base text-gray-500 dark:text-gray-400 max-w-2xl">
             {t('workProcess.description')}
           </p>
         </div>
@@ -39,7 +49,7 @@ export default function WorkProcess() {
           {/* Columna 1: Cómo trabajo */}
           <div
             ref={card1Ref}
-            className="border border-[rgba(189,189,189,0.22)] rounded-3xl p-6 flex flex-col gap-3 backdrop-blur-[10px] dark:[background:linear-gradient(var(--tc-bg-3),var(--tc-bg-3))_padding-box,linear-gradient(var(--angle),var(--tc-bg-3)_90%,var(--primary-color)_100%)_border-box] [background:linear-gradient(var(--tc-bg-1),var(--tc-bg-1))_padding-box,linear-gradient(var(--angle),var(--tc-bg-1)_90%,var(--primary-color)_100%)_border-box] [animation:rotate_6s_linear_infinite]"
+            className="border border-black/10 dark:border-white/10 rounded-3xl p-6 flex flex-col gap-3 bg-black/5 dark:bg-white/5 backdrop-blur-[10px] transition-colors duration-300"
           >
             <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
               {t('workProcess.how.title')}
@@ -47,20 +57,20 @@ export default function WorkProcess() {
             <p className="text-sm text-gray-600 dark:text-gray-300">
               {t('workProcess.how.description')}
             </p>
-            <ul className="mt-2 space-y-1.5 text-sm text-gray-700 dark:text-gray-300 list-disc pl-5">
-              <li><span>{t('workProcess.how.steps.analysis')}</span></li>
-              <li><span>{t('workProcess.how.steps.design')}</span></li>
-              <li><span>{t('workProcess.how.steps.solution')}</span></li>
-              <li><span>{t('workProcess.how.steps.development')}</span></li>
-              <li><span>{t('workProcess.how.steps.testing')}</span></li>
-              <li><span>{t('workProcess.how.steps.deployment')}</span></li>
+            <ul className="mt-2 space-y-2 text-sm text-gray-600 dark:text-gray-300">
+              <li>{t('workProcess.how.steps.analysis')}</li>
+              <li>{t('workProcess.how.steps.design')}</li>
+              <li>{t('workProcess.how.steps.solution')}</li>
+              <li>{t('workProcess.how.steps.development')}</li>
+              <li>{t('workProcess.how.steps.testing')}</li>
+              <li>{t('workProcess.how.steps.deployment')}</li>
             </ul>
           </div>
 
           {/* Columna 2: Servicios */}
           <div
             ref={card2Ref}
-            className="border border-[rgba(189,189,189,0.22)] rounded-3xl p-6 flex flex-col gap-3 backdrop-blur-[10px] dark:[background:linear-gradient(var(--tc-bg-3),var(--tc-bg-3))_padding-box,linear-gradient(var(--angle),var(--tc-bg-3)_90%,var(--primary-color)_100%)_border-box] [background:linear-gradient(var(--tc-bg-1),var(--tc-bg-1))_padding-box,linear-gradient(var(--angle),var(--tc-bg-1)_90%,var(--primary-color)_100%)_border-box] [animation:rotate_6s_linear_infinite]"
+            className="border border-black/10 dark:border-white/10 rounded-3xl p-6 flex flex-col gap-3 bg-black/5 dark:bg-white/5 backdrop-blur-[10px] transition-colors duration-300"
           >
             <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
               {t('workProcess.services.title')}
@@ -68,20 +78,20 @@ export default function WorkProcess() {
             <p className="text-sm text-gray-600 dark:text-gray-300">
               {t('workProcess.services.description')}
             </p>
-            <ul className="mt-2 space-y-1.5 text-sm text-gray-700 dark:text-gray-300 list-disc pl-5">
-              <li><span>{t('workProcess.services.items.web')}</span> </li>
-              <li><span>{t('workProcess.services.items.mobile')}</span></li>
-              <li><span>{t('workProcess.services.items.admin')}</span></li>
-              <li><span>{t('workProcess.services.items.optimization')}</span></li>
-              <li><span>{t('workProcess.services.items.automation')}</span></li>
-              <li><span>{t('workProcess.services.items.maintenance')}</span></li>
+            <ul className="mt-2 space-y-2 text-sm text-gray-600 dark:text-gray-300">
+              <li>{t('workProcess.services.items.web')}</li>
+              <li>{t('workProcess.services.items.mobile')}</li>
+              <li>{t('workProcess.services.items.admin')}</li>
+              <li>{t('workProcess.services.items.optimization')}</li>
+              <li>{t('workProcess.services.items.automation')}</li>
+              <li>{t('workProcess.services.items.maintenance')}</li>
             </ul>
           </div>
 
           {/* Columna 3: Mi enfoque */}
           <div
             ref={card3Ref}
-            className="border border-[rgba(189,189,189,0.22)] rounded-3xl p-6 flex flex-col gap-3 backdrop-blur-[10px] dark:[background:linear-gradient(var(--tc-bg-3),var(--tc-bg-3))_padding-box,linear-gradient(var(--angle),var(--tc-bg-3)_90%,var(--primary-color)_100%)_border-box] [background:linear-gradient(var(--tc-bg-1),var(--tc-bg-1))_padding-box,linear-gradient(var(--angle),var(--tc-bg-1)_90%,var(--primary-color)_100%)_border-box] [animation:rotate_6s_linear_infinite]"
+            className="border border-black/10 dark:border-white/10 rounded-3xl p-6 flex flex-col gap-3 bg-black/5 dark:bg-white/5 backdrop-blur-[10px] transition-colors duration-300"
           >
             <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
               {t('workProcess.approach.title')}
@@ -89,12 +99,12 @@ export default function WorkProcess() {
             <p className="text-sm text-gray-600 dark:text-gray-300">
               {t('workProcess.approach.description')}
             </p>
-            <ul className="mt-2 space-y-1.5 text-sm text-gray-700 dark:text-gray-300 list-disc pl-5">
-              <li><span>{t('workProcess.approach.items.cleanCode')}</span></li>
-              <li><span>{t('workProcess.approach.items.communication')}</span></li>
-              <li><span>{t('workProcess.approach.items.delivery')}</span></li>
-              <li><span>{t('workProcess.approach.items.documentation')}</span></li>
-              <li><span>{t('workProcess.approach.items.scalability')}</span></li>
+            <ul className="mt-2 space-y-2 text-sm text-gray-600 dark:text-gray-300">
+              <li>{t('workProcess.approach.items.cleanCode')}</li>
+              <li>{t('workProcess.approach.items.communication')}</li>
+              <li>{t('workProcess.approach.items.delivery')}</li>
+              <li>{t('workProcess.approach.items.documentation')}</li>
+              <li>{t('workProcess.approach.items.scalability')}</li>
             </ul>
           </div>
         </div>

@@ -32,7 +32,7 @@
       "herramientas": "Tools"
     },
     "availability": "Available for new projects",
-    "description": "Computer Systems Engineer with a Master's in Web Site Direction and Engineering with over 8 years creating efficient digital experiences.",
+    "description": "Computer Systems Engineer with a Master's in Web Site Direction and Engineering, oriented to design and develop efficient and scalable digital solutions.",
     "buttonProjects": "View projects",
     "buttonCv": "Download CV",
     "social": {
@@ -45,23 +45,31 @@
       "titleHighlight": "me",
       "subtitle": "Beyond code and technologies",
       "paragraph1": "I focus on understanding the business context and transforming those needs into clear, modern, and easy-to-use products. I've collaborated with both companies and freelance clients, always seeking to balance functionality, design, and maintainability.",
-      "paragraph2": "I enjoy working on internal tools and administrative panels that facilitate team work. I'm motivated to create experiences where visual clarity and efficiency become part of everyday life."
+      "paragraph2": "I enjoy working on internal tools and administrative panels that facilitate team work. I'm motivated to create experiences where visual clarity and efficiency become part of everyday life.",
+      "paragraph3": "Beyond the code, I focus on scalability and maintainability. My approach ensures that the solutions we build today will continue to provide value tomorrow.",
+      "aboutTitle": "About me",
+      "engineeringTitle": "Engineering robust solutions for",
+      "engineeringHighlight": "complex problems.",
+      "knowMeBetter": "Know Me Better",
+      "links": {
+        "career": "Professional career",
+        "education": "Academic background",
+        "technologies": "Technologies used",
+        "workProcess": "Work process"
+      }
     }
   },
   "experience": {
     "title": "Work",
     "titleHighlight": "Experience",
-    "position": "Position",
-    "company": "Company",
-    "period": "Period",
-    "description": "Description",
-    "fullStack": "Full Stack Developer",
+    "status": "Status: Open to new opportunities",
     "contactoMedios": "Contacto en Medios",
     "description1": "I led the development of digital platforms and internal tools, coordinating teams and applying best practices with <tech>Laravel 12</tech>, <tech>Livewire 3</tech> and <tech>React</tech>.",
     "description2": "I participated in requirements definition and project planning, driving clearer and more efficient processes.",
     "description3": "I also developed mobile applications with <tech>Flutter</tech>, integrating administrative functions and notifications.",
     "freelance": {
-      "title": "Freelance Web & Mobile Developer",
+      "title": "Freelance",
+      "titleHighlight": "Solutions",
       "description": "Independent experience collaborating with companies and clients in the development of platforms, administrative panels, and internal tools. Working on analysis, architecture, construction, and continuous improvements, delivering clear, scalable, and business-oriented solutions."
     }
   },

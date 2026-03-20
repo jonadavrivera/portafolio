@@ -50,19 +50,20 @@ export default function TechnologiesSection() {
   return (
     <section
       id="tecnologias"
-      className="flex flex-col items-center justify-center px-6 py-20 relative"
+      className="relative w-full bg-[#080808]/30 px-6 py-24 overflow-hidden border-t border-white/5 flex flex-col items-center"
     >
-      <h2
-        id="tecnologias-title"
-        ref={tecnologiasTitleRef}
-        className="text-4xl font-bold text-center mb-12 relative inline-block mx-auto"
-        aria-label="Tecnologías"
-      >
-        <span className="relative inline-block after:content-[''] after:block after:h-[3px] after:bg-gradient-to-r after:from-[#ff9800] after:to-[#ff9800] after:w-full after:mt-2 mr-3">
+      <div className="w-full max-w-7xl mb-16 border-l-4 border-[#ff9800] pl-6">
+        <h2
+          id="tecnologias-title"
+          ref={tecnologiasTitleRef}
+          className="text-3xl md:text-5xl font-black text-white tracking-tight"
+          aria-label="Tecnologías"
+        >
           {t('technologies.title')}
-        </span>
-        <span className="text-[#ff9800]">{t('technologies.titleHighlight')}</span>
-      </h2>
+          <span className="text-[#ff9800]">_</span>
+          {t('technologies.titleHighlight')}
+        </h2>
+      </div>
 
       <div className="w-full max-w-7xl mx-auto">
         {/* Primera fila: Front-End y Back-End */}
@@ -71,9 +72,11 @@ export default function TechnologiesSection() {
           <div
             id="tech-frontend"
             ref={techFrontendRef}
-            className="w-full md:w-1/2 border border-[rgba(189,189,189,0.22)] rounded-3xl p-6 md:p-8 backdrop-blur-[10px] dark:[background:linear-gradient(var(--tc-bg-3),var(--tc-bg-3))_padding-box,linear-gradient(var(--angle),var(--tc-bg-3)_90%,var(--primary-color)_100%)_border-box] [background:linear-gradient(var(--tc-bg-1),var(--tc-bg-1))_padding-box,linear-gradient(var(--angle),var(--tc-bg-1)_90%,var(--primary-color)_100%)_border-box] [animation:rotate_6s_linear_infinite]"
+            className="w-full md:w-1/2 border border-black/10 dark:border-white/10 rounded-3xl p-6 md:p-8 bg-black/5 dark:bg-white/5 backdrop-blur-[10px] transition-colors duration-300"
           >
-            <h3 className="text-xl font-bold text-[#ff9800] mb-4">Front-End</h3>
+            <h3 className="text-sm md:text-base font-mono uppercase tracking-widest text-[#ff9800] mb-4">
+              Front-End
+            </h3>
             <div className="flex flex-wrap justify-center gap-4">
               <div className="tech-icon-wrapper flex flex-col items-center gap-1.5 w-[calc(33.333%-11px)] sm:w-[calc(25%-12px)] min-w-[80px]">
                 <img
@@ -171,9 +174,11 @@ export default function TechnologiesSection() {
           <div
             id="tech-backend"
             ref={techBackendRef}
-            className="w-full md:w-1/2 border border-[rgba(189,189,189,0.22)] rounded-3xl p-6 md:p-8 backdrop-blur-[10px] dark:[background:linear-gradient(var(--tc-bg-3),var(--tc-bg-3))_padding-box,linear-gradient(var(--angle),var(--tc-bg-3)_90%,var(--primary-color)_100%)_border-box] [background:linear-gradient(var(--tc-bg-1),var(--tc-bg-1))_padding-box,linear-gradient(var(--angle),var(--tc-bg-1)_90%,var(--primary-color)_100%)_border-box] [animation:rotate_6s_linear_infinite]"
+            className="w-full md:w-1/2 border border-black/10 dark:border-white/10 rounded-3xl p-6 md:p-8 bg-black/5 dark:bg-white/5 backdrop-blur-[10px] transition-colors duration-300"
           >
-            <h3 className="text-xl font-bold text-[#ff9800] mb-4">Back-End</h3>
+            <h3 className="text-sm md:text-base font-mono uppercase tracking-widest text-[#ff9800] mb-4">
+              Back-End
+            </h3>
             <div className="flex flex-wrap justify-center gap-4">
               <div className="tech-icon-wrapper flex flex-col items-center gap-1.5 w-[calc(33.333%-11px)] sm:w-[calc(25%-12px)] min-w-[80px]">
                 <img
@@ -255,9 +260,11 @@ export default function TechnologiesSection() {
           <div
             id="tech-databases"
             ref={techDatabasesRef}
-            className="w-full md:w-1/3 border border-[rgba(189,189,189,0.22)] rounded-3xl p-6 md:p-8 backdrop-blur-[10px] dark:[background:linear-gradient(var(--tc-bg-3),var(--tc-bg-3))_padding-box,linear-gradient(var(--angle),var(--tc-bg-3)_90%,var(--primary-color)_100%)_border-box] [background:linear-gradient(var(--tc-bg-1),var(--tc-bg-1))_padding-box,linear-gradient(var(--angle),var(--tc-bg-1)_90%,var(--primary-color)_100%)_border-box] [animation:rotate_6s_linear_infinite]"
+            className="w-full md:w-1/3 border border-black/10 dark:border-white/10 rounded-3xl p-6 md:p-8 bg-black/5 dark:bg-white/5 backdrop-blur-[10px] transition-colors duration-300"
           >
-            <h3 className="text-xl font-bold text-[#ff9800] mb-4">Databases</h3>
+            <h3 className="text-sm md:text-base font-mono uppercase tracking-widest text-[#ff9800] mb-4">
+              Databases
+            </h3>
             <div className="grid grid-cols-2 sm:grid-cols-1 gap-4 justify-items-center">
               <div className="tech-icon-wrapper flex flex-col items-center gap-1.5">
                 <img
@@ -296,9 +303,11 @@ export default function TechnologiesSection() {
           <div
             id="tech-testing"
             ref={techTestingRef}
-            className="w-full md:w-1/3 border border-[rgba(189,189,189,0.22)] rounded-3xl p-6 md:p-8 backdrop-blur-[10px] dark:[background:linear-gradient(var(--tc-bg-3),var(--tc-bg-3))_padding-box,linear-gradient(var(--angle),var(--tc-bg-3)_90%,var(--primary-color)_100%)_border-box] [background:linear-gradient(var(--tc-bg-1),var(--tc-bg-1))_padding-box,linear-gradient(var(--angle),var(--tc-bg-1)_90%,var(--primary-color)_100%)_border-box] [animation:rotate_6s_linear_infinite]"
+            className="w-full md:w-1/3 border border-black/10 dark:border-white/10 rounded-3xl p-6 md:p-8 bg-black/5 dark:bg-white/5 backdrop-blur-[10px] transition-colors duration-300"
           >
-            <h3 className="text-xl font-bold text-[#ff9800] mb-4">Testing</h3>
+            <h3 className="text-sm md:text-base font-mono uppercase tracking-widest text-[#ff9800] mb-4">
+              Testing
+            </h3>
             <div className="grid grid-cols-2 sm:grid-cols-1 gap-8 justify-items-center">
               <div className="tech-icon-wrapper flex flex-col items-center gap-1.5">
                 <img
@@ -346,10 +355,10 @@ export default function TechnologiesSection() {
           <div
             id="tech-tools"
             ref={techToolsRef}
-            className="w-full md:w-1/3 border border-[rgba(189,189,189,0.22)] rounded-3xl p-6 md:p-8 backdrop-blur-[10px] dark:[background:linear-gradient(var(--tc-bg-3),var(--tc-bg-3))_padding-box,linear-gradient(var(--angle),var(--tc-bg-3)_90%,var(--primary-color)_100%)_border-box] [background:linear-gradient(var(--tc-bg-1),var(--tc-bg-1))_padding-box,linear-gradient(var(--angle),var(--tc-bg-1)_90%,var(--primary-color)_100%)_border-box] [animation:rotate_6s_linear_infinite]"
+            className="w-full md:w-1/3 border border-black/10 dark:border-white/10 rounded-3xl p-6 md:p-8 bg-black/5 dark:bg-white/5 backdrop-blur-[10px] transition-colors duration-300"
           >
             <div className="mb-6">
-              <h3 className="text-xl font-bold text-[#ff9800] mb-4">
+              <h3 className="text-sm md:text-base font-mono uppercase tracking-widest text-[#ff9800] mb-4">
                 Tools & Platforms
               </h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 justify-items-center">
@@ -387,7 +396,9 @@ export default function TechnologiesSection() {
             </div>
 
             <div id="tech-others" ref={techOthersRef}>
-              <h3 className="text-xl font-bold text-[#ff9800] mb-4">Others</h3>
+              <h3 className="text-sm md:text-base font-mono uppercase tracking-widest text-[#ff9800] mb-4">
+                Others
+              </h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 justify-items-center">
                 <div className="tech-icon-wrapper flex flex-col items-center gap-1.5">
                   <img

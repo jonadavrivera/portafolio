@@ -32,7 +32,7 @@
       "herramientas": "Herramientas"
     },
     "availability": "Disponible para nuevos proyectos",
-    "description": "Ing. en Sistemas Computacionales con Maestría en Dirección e Ingeniería en Sitios Web con más de 8 años creando experiencias digitales eficientes.",
+    "description": "Ingeniero en Sistemas Computacionales con Maestría en Dirección e Ingeniería en Sitios Web, orientado a diseñar y desarrollar soluciones digitales eficientes y escalables.",
     "buttonProjects": "Ver proyectos",
     "buttonCv": "Descargar CV",
     "social": {
@@ -45,23 +45,31 @@
       "titleHighlight": "mí",
       "subtitle": "Más allá del código y las tecnologías",
       "paragraph1": "Me enfoco en entender el contexto del negocio y transformar esas necesidades en productos claros, modernos y fáciles de usar. He colaborado tanto con empresas como con clientes freelance, siempre buscando equilibrar funcionalidad, diseño y mantenibilidad.",
-      "paragraph2": "Disfruto trabajar en herramientas internas y paneles administrativos que facilitan el trabajo de los equipos. Me motiva crear experiencias donde la claridad visual y la eficiencia se convierten en parte del día a día."
+      "paragraph2": "Disfruto trabajar en herramientas internas y paneles administrativos que facilitan el trabajo de los equipos. Me motiva crear experiencias donde la claridad visual y la eficiencia se convierten en parte del día a día.",
+      "paragraph3": "Más allá del código, me enfoco en escalabilidad y mantenibilidad. Mi enfoque asegura que las soluciones que construimos hoy seguirán aportando valor mañana.",
+      "aboutTitle": "Sobre mí",
+      "engineeringTitle": "Creando soluciones robustas para",
+      "engineeringHighlight": "problemas complejos.",
+      "knowMeBetter": "Conoceme Mejor",
+      "links": {
+        "career": "Trayectoria profesional",
+        "education": "Formación académica",
+        "technologies": "Tecnologías utilizadas",
+        "workProcess": "Proceso de trabajo"
+      }
     }
   },
   "experience": {
     "title": "Experiencia",
     "titleHighlight": "laboral",
-    "position": "Cargo",
-    "company": "Empresa",
-    "period": "Período",
-    "description": "Descripción",
-    "fullStack": "Full Stack Developer",
+    "status": "Estatus: Disponible para nuevas oportunidades",
     "contactoMedios": "Contacto en Medios",
     "description1": "Lideré el desarrollo de plataformas digitales y herramientas internas, coordinando equipos y aplicando buenas prácticas con <tech>Laravel 12</tech>, <tech>Livewire 3</tech> y <tech>React</tech>.",
-    "description2": "Participé en la definición de requisitos y la planificación de proyectos, impulsando procesos más claros y eficientes.",
-    "description3": "También desarrollé aplicaciones móviles con <tech>Flutter</tech>, integrando funciones administrativas y notificaciones.",
+    "description2": " Participé en la definición de requisitos y la planificación de proyectos, impulsando procesos más claros y eficientes.",
+    "description3": " También desarrollé aplicaciones móviles con <tech>Flutter</tech>, integrando funciones administrativas y notificaciones.",
     "freelance": {
-      "title": "Freelance Web & Mobile Developer",
+      "title": "Proyectos",
+      "titleHighlight": "Freelance",
       "description": "Experiencia independiente colaborando con empresas y clientes en el desarrollo de plataformas, paneles administrativos y herramientas internas. Trabajo en análisis, arquitectura, construcción y mejoras continuas, entregando soluciones claras, escalables y orientadas al negocio."
     }
   },
