@@ -5,6 +5,7 @@ import Home from '../Home';
 // Mock de todos los hooks y componentes
 vi.mock('../../hooks/useSmoothScroll', () => ({
   useSmoothScroll: () => {},
+  scrollToSection: () => {},
 }));
 
 vi.mock('../../components/layout/Loader', () => ({
@@ -15,10 +16,6 @@ vi.mock('../../components/layout/Loader', () => ({
   },
 }));
 
-vi.mock('../../components/layout/DecarativeCircle', () => ({
-  default: () => <div data-testid="decarative-circle">DecarativeCircle</div>,
-}));
-
 vi.mock('../../components/layout/Header', () => ({
   default: ({ loaderComplete }: { loaderComplete: boolean }) => (
     <header data-testid="header" data-loader-complete={loaderComplete}>
@@ -27,12 +24,8 @@ vi.mock('../../components/layout/Header', () => ({
   ),
 }));
 
-vi.mock('../../components/sections/HeroSection', () => ({
-  default: ({ loaderComplete }: { loaderComplete: boolean }) => (
-    <section data-testid="hero-section" data-loader-complete={loaderComplete}>
-      HeroSection
-    </section>
-  ),
+vi.mock('../../components/sections/ModernHero', () => ({
+  default: () => <section data-testid="hero-section">ModernHero</section>,
 }));
 
 vi.mock('../../components/sections/ExperienceSection', () => ({
@@ -80,7 +73,7 @@ describe('Home', () => {
 
   it('debería renderizar todas las secciones principales', () => {
     renderWithProviders(<Home />);
-    
+
     expect(screen.getByTestId('hero-section')).toBeInTheDocument();
     expect(screen.getByTestId('experience-section')).toBeInTheDocument();
     expect(screen.getByTestId('career-section')).toBeInTheDocument();
@@ -92,28 +85,16 @@ describe('Home', () => {
 
   it('debería renderizar Footer y EmailModal', () => {
     renderWithProviders(<Home />);
-    
+
     expect(screen.getByTestId('footer')).toBeInTheDocument();
     expect(screen.getByTestId('email-modal')).toBeInTheDocument();
   });
 
-  it('debería renderizar DecarativeCircle', () => {
+  it('debería pasar loaderComplete a Header', () => {
     renderWithProviders(<Home />);
-    
-    expect(screen.getByTestId('decarative-circle')).toBeInTheDocument();
-  });
 
-  it('debería pasar loaderComplete a Header y HeroSection', async () => {
-    renderWithProviders(<Home />);
-    
     const header = screen.getByTestId('header');
-    const heroSection = screen.getByTestId('hero-section');
-    
-    // En la primera carga, loaderComplete debería ser false inicialmente
-    // pero después del loader debería ser true
     expect(header).toBeInTheDocument();
-    expect(heroSection).toBeInTheDocument();
+    expect(header).toHaveAttribute('data-loader-complete');
   });
 });
-
-
