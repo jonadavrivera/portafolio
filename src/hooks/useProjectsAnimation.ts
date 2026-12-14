@@ -13,7 +13,7 @@ export function useProjectsAnimation() {
 
     if (!section) return;
 
-    let ctx = gsap.context(() => {
+    const ctx = gsap.context(() => {
       
       if (!isMobile) {
         // --- DESKTOP: PARALLAX SLIDE STACK ---

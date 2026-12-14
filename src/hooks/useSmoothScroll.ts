@@ -43,7 +43,7 @@ export const useSmoothScroll = () => {
     // Guardar la instancia globalmente
     lenisInstance = lenis;
     // Exponer en window para que otros componentes puedan pausarlo
-    (window as any).lenis = lenis;
+    window.__portfolioLenis = lenis;
 
     // 2. Sincronización Lenis <-> ScrollTrigger
     // Cada vez que Lenis hace scroll, le avisa a ScrollTrigger para que actualice posiciones
@@ -80,7 +80,7 @@ export const useSmoothScroll = () => {
       });
       lenis.destroy();
       lenisInstance = null;
-      (window as any).lenis = null;
+      window.__portfolioLenis = null;
     };
   }, []);
 };

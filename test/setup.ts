@@ -1,5 +1,5 @@
-import '@testing-library/jest-dom';
-import { expect, afterEach, vi } from 'vitest';
+import '@testing-library/jest-dom/vitest';
+import { afterEach, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 
 // Debe existir antes de importar módulos: GSAP ScrollTrigger llama matchMedia al registrarse
@@ -18,13 +18,7 @@ Object.defineProperty(window, 'matchMedia', {
   })),
 });
 
-// Limpiar después de cada test
 afterEach(() => {
   cleanup();
-});
-
-// Extender expect con matchers de jest-dom
-expect.extend({
-  // Puedes agregar matchers personalizados aquí si es necesario
 });
 

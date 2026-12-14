@@ -71,7 +71,7 @@ export default function ProjectModal({
   useEffect(() => {
     if (isOpen) {
       // Pausar Lenis si está disponible
-      const lenis = (window as any).lenis;
+      const lenis = window.__portfolioLenis;
       if (lenis) {
         lenis.stop();
       }
@@ -80,7 +80,7 @@ export default function ProjectModal({
       document.body.style.overflow = 'hidden';
     } else {
       // Reanudar Lenis si está disponible
-      const lenis = (window as any).lenis;
+      const lenis = window.__portfolioLenis;
       if (lenis) {
         lenis.start();
       }
@@ -91,7 +91,7 @@ export default function ProjectModal({
 
     return () => {
       // Cleanup al desmontar
-      const lenis = (window as any).lenis;
+      const lenis = window.__portfolioLenis;
       if (lenis) {
         lenis.start();
       }
